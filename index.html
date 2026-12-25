@@ -886,6 +886,18 @@
     .fr-name { font-weight: 700; }
     .fr-meta { color: var(--muted); font-size: 0.75rem; }
     .fr-empty { color: var(--muted); font-size: 0.85rem; }
+    #fr-room { margin-bottom: 1rem; }
+    .room-members { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .room-member { display: flex; align-items: center; gap: 0.45rem; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 20px; padding: 0.25rem 0.35rem 0.25rem 0.7rem; font-size: 0.82rem; }
+    .room-member .btn { padding: 0.2rem 0.6rem; font-size: 0.75rem; }
+    .room-member.me { border-color: var(--accent); }
+    .room-msgs { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; height: 240px; overflow-y: auto;
+      padding: 0.6rem 0.8rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.88rem; }
+    .room-msg b { color: var(--accent); margin-right: 0.35rem; }
+    .room-msg.mine b { color: var(--ok); }
+    .room-msg .t { color: var(--dim); font-size: 0.7rem; margin-left: 0.35rem; }
+    .room-msg.sys { color: var(--dim); font-style: italic; font-size: 0.8rem; }
     /* ειδοποιήσεις στο κέντρο (πάνω) — οι προσκλήσεις μεγάλες, στη μέση της οθόνης */
     .net-toast { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 1200; width: min(440px, calc(100vw - 32px));
       background: #141a26; color: #eef1f6; text-align: center;
@@ -1108,6 +1120,23 @@
       <div class="fr-grid">
         <div class="fr-card" id="fr-me"></div>
         <div class="fr-card" id="fr-add"></div>
+      </div>
+      <div class="fr-card" id="fr-room">
+        <h3>💬 Παρέα (chat)</h3>
+        <div id="room-join">
+          <label for="room-name">Γράψτε όλοι το ίδιο όνομα παρέας για να βρεθείτε στο ίδιο chat</label>
+          <div class="fr-row"><input class="fr-input" id="room-name" maxlength="30" placeholder="π.χ. η-παρεα-μας-2026" style="flex:1" />
+            <button type="button" class="btn btn-gold" id="room-join-btn">Μπες στην παρέα</button></div>
+          <div class="fr-status" id="room-join-msg">Μπαίνει μόνο όποιος ξέρει το όνομα. Μην το δίνεις σε αγνώστους.</div>
+        </div>
+        <div id="room-in" class="hidden">
+          <div class="fr-row" style="justify-content:space-between"><div class="fr-status" id="room-state"></div>
+            <button type="button" class="btn" id="room-leave">Βγες από την παρέα</button></div>
+          <div class="room-members" id="room-members"></div>
+          <div class="room-msgs" id="room-msgs"></div>
+          <form class="fr-row" id="room-form"><input class="fr-input" id="room-text" maxlength="300" autocomplete="off" placeholder="Γράψε μήνυμα…" style="flex:1" />
+            <button type="submit" class="btn btn-gold" id="room-send">Αποστολή</button></form>
+        </div>
       </div>
       <div class="fr-card">
         <h3>Οι φίλοι μου</h3>
@@ -4964,7 +4993,7 @@
         loadPeerJs().then(() => {
           const peer = new window.Peer(NETP.id, { debug: 0 });
           NET.peer = peer;
-          peer.on("open", () => { NET.state = "online"; NET.err = ""; renderFriends(); netCheckFriends(); });
+          peer.on("open", () => { NET.state = "online"; NET.err = ""; renderFriends(); netCheckFriends(); if (ROOM && !ROOM.conn) roomConnect(); });
           peer.on("connection", (c) => netWire(c));
           peer.on("disconnected", () => {
             if (NET.state === "dup") return;
@@ -4973,7 +5002,9 @@
           });
           peer.on("error", (e) => {
             const type = e && e.type;
-            if (type === "peer-unavailable") {
+            if (type === "peer-unavailable" && ROOM && String(e.message || "").includes(ROOM.id)) {
+              roomBecomeHost(); // κανείς δεν «κρατάει» ακόμα την παρέα: την ανοίγω εγώ
+            } else if (type === "peer-unavailable") {
               const m = String(e.message || "").match(/footone-[a-z0-9]{8}/);
               if (m) { NET.online.delete(m[0]); if (NET.pendingInvite === m[0]) { NET.pendingInvite = null; toast("Ο φίλος σου δεν είναι online αυτή τη στιγμή."); } }
             } else if (type === "unavailable-id") {
@@ -5379,6 +5410,8 @@
         if (!NETP.name) { [codeIn, fName, addBtn].forEach((n) => { n.disabled = true; }); msg.textContent = "Πρώτα γράψε το όνομά σου αριστερά."; }
 
         // λίστα φίλων
+        renderRoom();
+        if (NETP.room && !ROOM && !$("room-name").value) $("room-name").value = NETP.room;
         const list = $("fr-list");
         if (!NETP.friends.length) { list.replaceChildren(make("div", "fr-empty", "Δεν έχεις ακόμα φίλους. Πρόσθεσε έναν με τον κωδικό του!")); return; }
         list.replaceChildren(...NETP.friends.map((f) => {
@@ -5414,8 +5447,208 @@
         }));
       }
 
-      // Αν έχεις ήδη μπει online παλιότερα, συνδέεσαι αυτόματα για να λαμβάνεις προσκλήσεις
-      if (NETP.name && NETP.friends.length && !location.hash.includes("selftest")) setTimeout(netEnsure, 800);
+      /* ======== Παρέα: chat δωματίου χωρίς server ========
+         Ο πρώτος που μπαίνει «κρατάει» την παρέα (ένα δεύτερο Peer με γνωστό id) και μοιράζει τα μηνύματα.
+         Αν φύγει, κάποιος από τους υπόλοιπους την ξαναπιάνει αυτόματα. */
+      const ROOM_PREFIX = "footone-rm-";
+      let ROOM = null; // { name, id, conn, hostPeer, hostConns, hostMsgs, members, msgs, unread, timer }
+      function roomIdOf(name) {
+        const s = upper(cleanName(name)).replace(/\s+/g, "-");
+        let h1 = 0x811c9dc5, h2 = 7;
+        for (const ch of s) { const c = ch.codePointAt(0); h1 = Math.imul(h1 ^ c, 16777619) >>> 0; h2 = (Math.imul(h2, 31) + c) >>> 0; }
+        return ROOM_PREFIX + h1.toString(36) + "-" + h2.toString(36);
+      }
+      const roomNameOk = (n) => cleanName(n).replace(/\s/g, "").length >= 4;
+
+      function roomJoin(name) {
+        name = cleanName(name);
+        if (!roomNameOk(name)) { $("room-join-msg").textContent = "Το όνομα της παρέας θέλει τουλάχιστον 4 γράμματα/αριθμούς."; return; }
+        if (ROOM) roomLeave(true);
+        NETP.room = name; saveNet();
+        ROOM = { name, id: roomIdOf(name), conn: null, hostPeer: null, hostConns: new Map(), hostMsgs: [], members: [], msgs: [], unread: 0, timer: 0 };
+        roomSys(`Μπήκες στην παρέα «${name}». Δώσε το ίδιο όνομα στους φίλους σου.`);
+        renderRoom();
+        netEnsure();
+        if (NET.peer && NET.state === "online") roomConnect();
+      }
+
+      function roomConnect() {
+        if (!ROOM || !NET.peer || NET.state !== "online" || ROOM.conn) return;
+        const R = ROOM;
+        let conn;
+        try { conn = NET.peer.connect(R.id, { reliable: true, serialization: "json" }); } catch (_) { return; }
+        clearTimeout(R.timer);
+        R.timer = setTimeout(() => { if (ROOM === R && !R.conn && !conn.open) { try { conn.close(); } catch (_) { /* */ } roomBecomeHost(); } }, 7000);
+        conn.on("open", () => {
+          if (ROOM !== R) { conn.close(); return; }
+          clearTimeout(R.timer);
+          R.conn = conn;
+          conn.send({ t: "join", name: NETP.name });
+          renderRoom();
+        });
+        conn.on("data", (m) => { if (ROOM === R) roomOnData(m); });
+        const gone = () => {
+          if (ROOM !== R || R.conn !== conn) return;
+          R.conn = null; R.members = [];
+          roomSys("Η σύνδεση με την παρέα χάθηκε, ξαναμπαίνω…");
+          renderRoom();
+          setTimeout(() => { if (ROOM === R) roomConnect(); }, 800 + Math.random() * 2500);
+        };
+        conn.on("close", gone);
+        conn.on("error", gone);
+      }
+
+      function roomBecomeHost() {
+        const R = ROOM;
+        if (!R || R.hostPeer || !window.Peer) return;
+        const hp = new window.Peer(R.id, { debug: 0 });
+        R.hostPeer = hp;
+        hp.on("open", () => { if (ROOM === R) { R.conn = null; roomConnect(); } });
+        hp.on("connection", (c) => roomHostWire(c, R));
+        hp.on("error", (e) => {
+          if (e && e.type === "unavailable-id") { // κάποιος άλλος πρόλαβε να την ανοίξει: μπαίνω σε αυτόν
+            try { hp.destroy(); } catch (_) { /* */ }
+            if (ROOM === R) { R.hostPeer = null; setTimeout(roomConnect, 500 + Math.random() * 800); }
+          }
+        });
+        hp.on("disconnected", () => { try { if (!hp.destroyed) hp.reconnect(); } catch (_) { /* */ } });
+      }
+
+      // --- ρόλος «οικοδεσπότη» της παρέας ---
+      function roomHostWire(c, R) {
+        const broadcast = (obj) => R.hostConns.forEach((_, cc) => { try { if (cc.open) cc.send(obj); } catch (_) { /* */ } });
+        const members = () => broadcast({ t: "members", list: [...R.hostConns.values()].filter((m) => m.name) });
+        c.on("data", (m) => {
+          if (!m || typeof m !== "object") return;
+          if (m.t === "join") {
+            R.hostConns.set(c, { id: c.peer, name: cleanName(m.name) || "Παίκτης" });
+            try { c.send({ t: "history", msgs: R.hostMsgs }); } catch (_) { /* */ }
+            members();
+          } else if (m.t === "msg") {
+            const mem = R.hostConns.get(c);
+            const text = String(m.text || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 300);
+            const now = Date.now();
+            if (!mem || !text || now - (c._last || 0) < 400) return; // όχι spam
+            c._last = now;
+            const msg = { from: mem.name, id: mem.id, text, ts: now };
+            R.hostMsgs.push(msg);
+            if (R.hostMsgs.length > 60) R.hostMsgs.shift();
+            broadcast({ t: "msg", msg });
+          }
+        });
+        const gone = () => { if (R.hostConns.delete(c)) members(); };
+        c.on("close", gone);
+        c.on("error", gone);
+      }
+
+      // --- μέλος της παρέας ---
+      const cleanMsg = (m) => ({ from: cleanName(m && m.from) || "Παίκτης", id: String((m && m.id) || "").slice(0, 40), text: String((m && m.text) || "").slice(0, 300), ts: Number(m && m.ts) || Date.now() });
+      function roomOnData(m) {
+        if (!m || typeof m !== "object") return;
+        const R = ROOM;
+        if (m.t === "history" && Array.isArray(m.msgs)) {
+          const known = new Set(R.msgs.map((x) => x.ts + x.id + x.text));
+          m.msgs.slice(-60).map(cleanMsg).forEach((x) => { if (!known.has(x.ts + x.id + x.text)) R.msgs.push(x); });
+          R.msgs.sort((a, b) => a.ts - b.ts);
+        } else if (m.t === "members" && Array.isArray(m.list)) {
+          const before = new Set(R.members.map((x) => x.id));
+          R.members = m.list.slice(0, 50).map((x) => ({ id: String(x.id || ""), name: cleanName(x.name) || "Παίκτης" })).filter((x) => /^footone-[a-z0-9]{8}$/.test(x.id));
+          if (before.size) R.members.forEach((x) => { if (!before.has(x.id) && x.id !== NETP.id) roomSys(`Ο/Η ${x.name} μπήκε στην παρέα.`); });
+        } else if (m.t === "msg") {
+          const x = cleanMsg(m.msg);
+          R.msgs.push(x);
+          if (R.msgs.length > 200) R.msgs.shift();
+          if (x.id !== NETP.id && state.mode !== "friends") { R.unread++; beep(880, 0.08, "sine", 0.04); }
+        }
+        renderRoom();
+      }
+
+      function roomSys(text) { if (ROOM) ROOM.msgs.push({ sys: true, text, ts: Date.now(), id: "", from: "" }); }
+
+      function roomSend() {
+        const inp = $("room-text");
+        const text = inp.value.trim();
+        if (!text || !ROOM) return;
+        if (!ROOM.conn || !ROOM.conn.open) { roomSys("Περίμενε λίγο, συνδέομαι στην παρέα…"); renderRoom(); return; }
+        ROOM.conn.send({ t: "msg", text: text.slice(0, 300) });
+        inp.value = "";
+      }
+
+      function roomLeave(silent) {
+        if (!ROOM) return;
+        clearTimeout(ROOM.timer);
+        const R = ROOM;
+        ROOM = null;
+        try { if (R.conn) R.conn.close(); } catch (_) { /* */ }
+        try { if (R.hostPeer) R.hostPeer.destroy(); } catch (_) { /* */ }
+        if (!silent) { NETP.room = null; saveNet(); }
+        renderRoom();
+      }
+
+      function renderRoom() {
+        const box = $("fr-room");
+        if (!box) return;
+        const tab = document.querySelector('.tab[data-mode="friends"]');
+        if (ROOM && state.mode === "friends") ROOM.unread = 0;
+        if (tab) tab.textContent = ROOM && ROOM.unread ? `Φίλοι 👥 (${ROOM.unread})` : "Φίλοι 👥";
+        $("room-join").classList.toggle("hidden", !!ROOM);
+        $("room-in").classList.toggle("hidden", !ROOM);
+        const nameOk = !!NETP.name;
+        $("room-join-btn").disabled = !nameOk;
+        $("room-name").disabled = !nameOk;
+        if (!nameOk) $("room-join-msg").textContent = "Πρώτα γράψε το όνομά σου πάνω.";
+        if (!ROOM) return;
+        const online = ROOM.conn && ROOM.conn.open;
+        $("room-state").textContent = `Παρέα «${ROOM.name}» • ${online ? `🟢 ${ROOM.members.length} μέσα${ROOM.hostPeer ? " (την κρατάς εσύ)" : ""}` : "συνδέομαι…"}`;
+        // μέλη: προσθήκη φίλου / πρόσκληση με ένα πάτημα
+        $("room-members").replaceChildren(...ROOM.members.map((mem) => {
+          const me = mem.id === NETP.id;
+          const chip = make("div", "room-member" + (me ? " me" : ""));
+          chip.dataset.id = mem.id;
+          chip.append(make("span", "", me ? `${mem.name} (εσύ)` : mem.name));
+          if (!me) {
+            const f = friendOf(mem.id);
+            if (!f) {
+              const add = make("button", "btn", "+ Φίλος");
+              add.type = "button";
+              add.addEventListener("click", () => {
+                NETP.friends.push({ id: mem.id, name: mem.name, rec: { w: 0, d: 0, l: 0 } });
+                saveNet(); netCheckFriends(); renderFriends();
+              });
+              chip.append(add);
+            } else {
+              const inv = make("button", "btn btn-gold", "⚽ Αγώνας");
+              inv.type = "button";
+              inv.disabled = !NET.online.has(mem.id) || !!NET.pendingInvite;
+              inv.addEventListener("click", () => netInvite(mem.id));
+              chip.append(inv);
+            }
+          }
+          return chip;
+        }));
+        // μηνύματα
+        const list = $("room-msgs");
+        const atBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 40;
+        list.replaceChildren(...ROOM.msgs.slice(-150).map((x) => {
+          const row = make("div", "room-msg" + (x.sys ? " sys" : x.id === NETP.id ? " mine" : ""));
+          if (x.sys) { row.textContent = x.text; return row; }
+          const t = new Date(x.ts);
+          row.append(make("b", "", x.from + ":"), document.createTextNode(x.text),
+            make("span", "t", `${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`));
+          return row;
+        }));
+        if (atBottom) list.scrollTop = list.scrollHeight;
+      }
+
+      $("room-join-btn").addEventListener("click", () => roomJoin($("room-name").value));
+      $("room-name").addEventListener("keydown", (e) => { if (e.key === "Enter") roomJoin($("room-name").value); });
+      $("room-form").addEventListener("submit", (e) => { e.preventDefault(); roomSend(); });
+      $("room-leave").addEventListener("click", () => roomLeave(false));
+
+      // Αν έχεις ήδη μπει online παλιότερα, συνδέεσαι αυτόματα για να λαμβάνεις προσκλήσεις και μηνύματα
+      if (NETP.name && (NETP.friends.length || NETP.room) && !location.hash.includes("selftest")) {
+        setTimeout(() => { if (NETP.room && roomNameOk(NETP.room)) roomJoin(NETP.room); else netEnsure(); }, 800);
+      }
 
       // Δοκιμαστικό «κλειδί» μόνο όταν η διεύθυνση έχει #selftest (για αυτόματα τεστ)
       if (location.hash.includes("selftest")) {
@@ -5424,6 +5657,7 @@
           simulate: (sec) => { for (let t = 0; t < sec && G && !G.over && !G.paused; t += 1 / 60) update(1 / 60); },
           endNow: () => { if (G && !G.over) { G.paused = false; G.clock = G.endAt; endMatch(); } }, actionDown, actionUp, KEY,
           draw: () => { resizeStage(); draw(); }, startPenalties, foul, shoot, giveBall, W, H,
+          room: { get ROOM() { return ROOM; }, join: roomJoin, hostWire: roomHostWire, onData: roomOnData, leave: roomLeave },
           net: { NET, get NETP() { return NETP; }, wire: netWire, hostTick: netHostTick, guestFrame: (dt) => netGuestFrame(dt), codeOf, idFromCode, renderFriends } };
       }
 
