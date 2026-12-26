@@ -129,6 +129,12 @@
     }
 
     .fcard.tier-active { --c1: #e8f0fb; --c2: #93acd1; --c3: #2c4166; --ink: #0d1728; }
+    /* ⭐ Ομάδα της εβδομάδας: μαύρη κάρτα με χρυσά */
+    .fcard.tier-totw { --c1: #4a4a52; --c2: #17171c; --c3: #000; --ink: #f4d27a; }
+    .fcard.tier-totw .fcard-shape { box-shadow: inset 0 0 0 2px #e0b84f; }
+    .fcard.tier-totw .fcard-shape::after { border-color: rgba(244, 210, 122, 0.6); }
+    .fcard.tier-totw { filter: drop-shadow(0 0 10px rgba(244, 210, 122, 0.45)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5)); }
+    .chip-totw.active { background: #17171c; border-color: #e0b84f; color: #f4d27a; }
 
     .fcard-shape {
       position: absolute;
@@ -849,6 +855,18 @@
     .cup-champ { text-align: center; font-size: 1.05rem; font-weight: 700; color: var(--accent); }
     .cup-titles { color: var(--muted); font-size: 0.78rem; }
     @media (max-width: 640px) { .cup-bracket { grid-template-columns: 1fr; } }
+    .cup.wc { background: linear-gradient(160deg, #0f2a1f, #0d1520 70%); border-color: #24503b; }
+    .wc-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.7rem; }
+    .wc-group h4 { font-size: 0.72rem; color: var(--dim); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.3rem; }
+    .wc-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; background: var(--surface-2); border-radius: 8px; overflow: hidden; }
+    .wc-table th { color: var(--dim); font-weight: 600; font-size: 0.68rem; padding: 0.3rem 0.25rem; text-align: center; }
+    .wc-table td { padding: 0.28rem 0.25rem; text-align: center; border-top: 1px solid var(--border); }
+    .wc-table td.wc-name { text-align: left; display: flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+    .wc-table td.wc-name img { width: 18px; height: 12px; object-fit: cover; border-radius: 2px; }
+    .wc-table tr.me td { color: var(--accent); font-weight: 700; }
+    .wc-table tr.q td:first-child { box-shadow: inset 3px 0 0 var(--ok); }
+    .wc-ko { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.7rem; margin-top: 0.9rem; align-items: start; }
+    .wc-ko .cup-row img { width: 18px; height: 12px; object-fit: cover; border-radius: 2px; }
 
     .match-stage {
       position: fixed; inset: 0; z-index: 1000; background: #0b1a10;
@@ -865,6 +883,17 @@
     .mt-net { position: absolute; top: 60px; left: 50%; transform: translateX(-50%); background: rgba(10,14,22,0.85); color: #fff;
       padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; pointer-events: none; }
     .mt-net.hidden { display: none; }
+    /* ημίχρονο: αλλαγές */
+    .ht-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 0.6rem 0; text-align: left; }
+    .ht-col { display: grid; gap: 0.3rem; align-content: start; }
+    .ht-col h4 { font-size: 0.75rem; color: var(--dim); letter-spacing: 0.06em; text-transform: uppercase; }
+    .ht-player { display: grid; grid-template-columns: 2.4em 1fr auto; gap: 0.4rem; align-items: center; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 7px; color: var(--text); font-family: inherit; font-size: 0.82rem; padding: 0.3rem 0.5rem; cursor: pointer; }
+    .ht-player:hover:not(:disabled) { border-color: var(--border-strong); }
+    .ht-player.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .ht-player:disabled { opacity: 0.45; cursor: default; }
+    .ht-player b { color: var(--accent); font-size: 0.75rem; }
+    .ht-pos { color: var(--dim); font-size: 0.7rem; font-weight: 700; }
     /* Φίλοι */
     .fr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
     .fr-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.2rem; display: grid; gap: 0.7rem; align-content: start; }
@@ -902,6 +931,20 @@
       border-radius: 20px; padding: 0.25rem 0.35rem 0.25rem 0.7rem; font-size: 0.82rem; }
     .room-member .btn { padding: 0.2rem 0.6rem; font-size: 0.75rem; }
     .room-member.me { border-color: var(--accent); }
+    .room-tour { background: linear-gradient(160deg, #1d1a0e, #12141c 70%); border: 1px solid #5a4b1c; border-radius: 10px; padding: 0.8rem; display: grid; gap: 0.6rem; }
+    .room-tour h4 { color: var(--accent); font-size: 0.95rem; }
+    .tour-rounds { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.6rem; align-items: start; }
+    .tour-round h5 { font-size: 0.7rem; color: var(--dim); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.3rem; }
+    .tour-match { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 0.35rem 0.5rem; display: grid; gap: 0.2rem; font-size: 0.82rem; margin-bottom: 0.4rem; }
+    .tour-match.mine { border-color: var(--accent); }
+    .tour-row { display: flex; justify-content: space-between; gap: 0.4rem; }
+    .tour-row.win { color: var(--ok); font-weight: 700; }
+    .tour-row.lose { opacity: 0.5; }
+    .tour-note { color: var(--dim); font-size: 0.7rem; }
+    .tour-match .btn { padding: 0.25rem 0.5rem; font-size: 0.75rem; }
+    .tour-pick { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tour-pick label { display: flex; align-items: center; gap: 0.35rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; padding: 0.25rem 0.7rem; font-size: 0.82rem; cursor: pointer; }
+    .tour-champ { color: var(--accent); font-weight: 800; font-size: 1.05rem; text-align: center; }
     .room-msgs { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; height: 240px; overflow-y: auto;
       padding: 0.6rem 0.8rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.88rem; }
     .room-msg b { color: var(--accent); margin-right: 0.35rem; }
@@ -1016,6 +1059,7 @@
         <button type="button" class="chip active" data-era="ALL">Όλοι</button>
         <button type="button" class="chip" data-era="active">Ενεργοί <span class="count" id="count-active"></span></button>
         <button type="button" class="chip" data-era="legend">Θρύλοι <span class="count" id="count-legend"></span></button>
+        <button type="button" class="chip chip-totw" data-era="totw">⭐ Της εβδομάδας <span class="count" id="count-totw"></span></button>
       </div>
     </div>
 
@@ -1142,8 +1186,10 @@
         <div class="chat-tabs" id="chat-tabs"></div>
         <div id="room-in" class="hidden">
           <div class="fr-row" style="justify-content:space-between"><div class="fr-status" id="room-state"></div>
-            <button type="button" class="btn" id="room-leave">Βγες από την παρέα</button></div>
+            <div class="fr-row"><button type="button" class="btn" id="room-tour-btn">🏆 Τουρνουά</button>
+            <button type="button" class="btn" id="room-leave">Βγες από την παρέα</button></div></div>
           <div class="room-members" id="room-members"></div>
+          <div class="room-tour hidden" id="room-tour"></div>
           <div class="room-msgs" id="room-msgs"></div>
           <form class="fr-row" id="room-form"><input class="fr-input" id="room-text" maxlength="300" autocomplete="off" placeholder="Γράψε μήνυμα…" style="flex:1" />
             <button type="submit" class="btn btn-gold" id="room-send">Αποστολή</button></form>
@@ -1191,6 +1237,20 @@
           </div>
         </div>
         <div class="cup-titles" id="cup-titles"></div>
+      </div>
+      <div class="cup wc" id="wc">
+        <h3 class="cup-title">🌍 Μουντιάλ</h3>
+        <div class="cup-sub">Διάλεξε εθνική ομάδα: παίζεις με τους καλύτερους παίκτες της χώρας (θρύλους και ενεργούς). 4 όμιλοι των 4, οι 2 πρώτοι περνάνε στα προημιτελικά.</div>
+        <div class="filter-group" id="wc-nations"><span class="filter-label">Η εθνική μου:</span></div>
+        <div id="wc-body"></div>
+        <div class="actions">
+          <div class="status-msg" id="wc-msg"></div>
+          <div class="btn-group">
+            <button type="button" class="btn" id="wc-new">Νέο Μουντιάλ</button>
+            <button type="button" class="btn btn-gold" id="wc-play">Παίξε ▶</button>
+          </div>
+        </div>
+        <div class="cup-titles" id="wc-titles"></div>
       </div>
       <div class="mx-help">
         <div>
@@ -1772,6 +1832,26 @@
         {"now": "Λειψία", "name": "Γιαν Ντιομαντέ", "short": "Ντιομαντέ", "country": "Ακτή Ελεφαντοστού", "pos": "Επιθετικός", "info": "Λέγκανες, Λειψία • Εξτρέμ, από τα μεγαλύτερα ταλέντα της Ευρώπης", "legend": false, "rating": 85, "photo": "Yan_Diomande_Cote_D'Ivoire_v_Ecuador_14_June_2026-17_(cropped).jpg", "video": "VVWPNE9OPIk", "en": "Yan Diomande"}
       ];
 
+      /* ⭐ Ομάδα της εβδομάδας: κάθε εβδομάδα (από Δευτέρα) 11 ενεργοί παίκτες παίρνουν ειδική κάρτα και +3 βαθμούς.
+         Η επιλογή είναι ίδια για όλους (εξαρτάται μόνο από την εβδομάδα). */
+      const TOTW = (() => {
+        const d = new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()));
+        const day = d.getUTCDay() || 7;
+        d.setUTCDate(d.getUTCDate() + 4 - day); // Πέμπτη της ίδιας εβδομάδας (ISO)
+        const year = d.getUTCFullYear();
+        const week = Math.ceil(((d - Date.UTC(year, 0, 1)) / 86400000 + 1) / 7);
+        let seed = (year * 100 + week) >>> 0;
+        const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+        const need = { "Τερματοφύλακας": 1, "Αμυντικός": 4, "Μέσος": 3, "Επιθετικός": 3 };
+        const picked = [];
+        Object.entries(need).forEach(([pos, n]) => {
+          const pool = PLAYERS.filter((p) => !p.legend && p.pos === pos).sort((a, b) => a.name.localeCompare(b.name, "el"));
+          for (let i = 0; i < n && pool.length; i++) picked.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
+        });
+        picked.forEach((p) => { p.totw = true; p.baseRating = p.rating; p.rating = Math.min(99, p.rating + 3); });
+        return { year, week, players: picked };
+      })();
+
       // Κωδικοί σημαιών (flagcdn.com)
       const FLAGS = {
         "Βραζιλία": "br", "Αργεντινή": "ar", "Γαλλία": "fr", "Ισπανία": "es", "Γερμανία": "de",
@@ -1901,7 +1981,7 @@
       }
 
       function buildCard(p, size) {
-        const card = make("div", `fcard fcard--${size} ${p.legend ? "tier-legend" : "tier-active"}`);
+        const card = make("div", `fcard fcard--${size} ${p.totw ? "tier-totw" : p.legend ? "tier-legend" : "tier-active"}`);
         const shape = make("div", "fcard-shape");
         const top = make("div", "fcard-top");
 
@@ -1925,7 +2005,7 @@
         }
 
         top.append(side, photo);
-        shape.append(top, make("div", "fcard-name", upper(p.short)), make("div", "fcard-line", `${p.country} • ${p.legend ? "Θρύλος" : "Ενεργός"}`));
+        shape.append(top, make("div", "fcard-name", upper(p.short)), make("div", "fcard-line", p.totw ? "⭐ Ομάδα εβδομάδας" : `${p.country} • ${p.legend ? "Θρύλος" : "Ενεργός"}`));
         card.append(shape);
         return card;
       }
@@ -1937,6 +2017,7 @@
       }
 
       function matchesEra(p) {
+        if (state.era === "totw") return !!p.totw;
         return state.era === "ALL" || (state.era === "legend" ? p.legend : !p.legend);
       }
 
@@ -1954,7 +2035,7 @@
         const parts = [];
         if (state.nation !== "ALL") parts.push(state.nation);
         if (state.pos !== "ALL") parts.push(state.pos);
-        if (state.era !== "ALL") parts.push(state.era === "legend" ? "Θρύλοι" : "Ενεργοί");
+        if (state.era !== "ALL") parts.push(state.era === "legend" ? "Θρύλοι" : state.era === "totw" ? "Ομάδα εβδομάδας" : "Ενεργοί");
         return parts.length ? parts.join(" • ") : "όλους τους παίκτες";
       }
 
@@ -1988,6 +2069,8 @@
 
         $("count-active").textContent = String(PLAYERS.filter((p) => !p.legend).length);
         $("count-legend").textContent = String(PLAYERS.filter((p) => p.legend).length);
+        $("count-totw").textContent = String(TOTW.players.length);
+        $("era-filters").querySelector('[data-era="totw"]').title = `Εβδομάδα ${TOTW.week}: 11 παίκτες με ειδική κάρτα και +3 βαθμούς. Αλλάζουν κάθε Δευτέρα!`;
       }
 
       function setFilters(pos, nation, era) {
@@ -3044,6 +3127,7 @@
         const r = MX.rec;
         $("mx-record").textContent = `Ρεκόρ: ${r.w} νίκες • ${r.d} ισοπαλίες • ${r.l} ήττες`;
         renderCup();
+        renderWC();
       }
 
       /* ======== Τουρνουά 4 ομάδων (πρωτάθλημα ή Champions League) ======== */
@@ -3213,6 +3297,273 @@
       const findClubExact = (name) => ALL_TEAMS.find((t) => t.name === name);
       const matchOpp = () => cupMatch ? findClub(cupMatch.a === ME ? cupMatch.b : cupMatch.a) : findClub(MX.club);
 
+      /* ======== 🌍 ΜΟΥΝΤΙΑΛ: διαλέγεις εθνική, 4 όμιλοι των 4, προημιτελικά, ημιτελικά, τελικός ======== */
+      const WC_KEY = "foot-wc-v1";
+      const KITS = { // χρώματα φανέλας (1ο, 2ο)
+        "Ελλάδα": ["#0d5eaf", "#ffffff"], "Βραζιλία": ["#f7d417", "#0a7d3b"], "Γαλλία": ["#1f3a8a", "#ffffff"], "Γερμανία": ["#ffffff", "#111111"],
+        "Αγγλία": ["#ffffff", "#1d3a8a"], "Ισπανία": ["#c8102e", "#f6c700"], "Ιταλία": ["#1e5bc6", "#ffffff"], "Αργεντινή": ["#75aadb", "#ffffff"],
+        "Ολλανδία": ["#f36c21", "#111111"], "Πορτογαλία": ["#b1102b", "#0a6b3a"], "Κροατία": ["#e11d2e", "#ffffff"], "Βέλγιο": ["#c8102e", "#111111"],
+        "Ουρουγουάη": ["#6cace4", "#111111"], "Κολομβία": ["#fcd116", "#003893"], "Μεξικό": ["#006847", "#ffffff"], "Σερβία": ["#c6363c", "#0c4076"],
+        "Πολωνία": ["#ffffff", "#dc143c"], "Δανία": ["#c8102e", "#ffffff"], "Σουηδία": ["#fecc00", "#006aa7"], "Τουρκία": ["#e30a17", "#ffffff"],
+        "Σκωτία": ["#0a2a5e", "#ffffff"], "Ουαλία": ["#c8102e", "#00b140"], "Νορβηγία": ["#ba0c2f", "#ffffff"], "Ελβετία": ["#d52b1e", "#ffffff"],
+        "Αυστρία": ["#ed2939", "#ffffff"], "Ουκρανία": ["#ffd500", "#005bbb"], "Ακτή Ελεφαντοστού": ["#f77f00", "#009e60"], "Σενεγάλη": ["#ffffff", "#00853f"],
+        "Νιγηρία": ["#008751", "#ffffff"], "Αίγυπτος": ["#ce1126", "#ffffff"], "Μαρόκο": ["#c1272d", "#006233"], "Ιαπωνία": ["#0b2a6f", "#ffffff"],
+        "Νότια Κορέα": ["#cd2e3a", "#0047a0"], "ΗΠΑ": ["#ffffff", "#0a3161"], "Χιλή": ["#d52b1e", "#0039a6"], "Ρωσία": ["#ffffff", "#d52b1e"],
+        "Τσεχία": ["#d7141a", "#11457e"], "Ρουμανία": ["#fcd116", "#002b7f"], "Βουλγαρία": ["#ffffff", "#00966e"], "Γεωργία": ["#ffffff", "#e30613"]
+      };
+      const WC_FORM = "4-3-3";
+      const nationAbbr = (c) => upper(c).replace(/[^Α-ΩA-Z]/g, "").slice(0, 3);
+      const nationKit = (c) => KITS[c] || [["#2563eb", "#16a34a", "#dc2626", "#9333ea", "#ea580c", "#0891b2"][hashStr(c) % 6], "#ffffff"];
+
+      // Οι 16 χώρες του Μουντιάλ: όσες έχουν τους περισσότερους παίκτες στο παιχνίδι
+      const WC_NATIONS = (() => {
+        const counts = new Map();
+        PLAYERS.forEach((p) => counts.set(p.country, (counts.get(p.country) || 0) + 1));
+        return [...counts.entries()].filter(([c]) => c !== "Σοβιετική Ένωση").sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "el")).slice(0, 16).map(([c]) => c);
+      })();
+
+      // Η καλύτερη 11άδα μιας χώρας (θρύλοι + ενεργοί). Όπου λείπει παίκτης, μπαίνει «άγνωστος» με λίγο χαμηλότερη βαθμολογία.
+      const nationCache = new Map();
+      function nationTeam(country) {
+        if (nationCache.has(country)) return nationCache.get(country);
+        const pool = PLAYERS.filter((p) => p.country === country).sort((a, b) => b.rating - a.rating);
+        const top = pool.slice(0, 5);
+        const base = top.length ? Math.round(top.reduce((s, p) => s + p.rating, 0) / top.length) - 8 : 72;
+        const used = new Set();
+        const abbr = nationAbbr(country);
+        let num = 1;
+        const list = rolesOf(WC_FORM).map((role) => {
+          const cat = ROLES[role][2];
+          let p = pool.find((q) => !used.has(q.name) && q.pos === cat);
+          if (!p && cat !== "Τερματοφύλακας") p = pool.find((q) => !used.has(q.name) && q.pos !== "Τερματοφύλακας");
+          if (p) { used.add(p.name); return p; }
+          const r = clamp(base + Math.round((hashStr(country + role + num) % 5) - 2), 60, 90);
+          const g = { name: `${abbr} #${num}`, short: `#${num}`, rating: r, pos: cat, country };
+          num++;
+          return g;
+        });
+        const bench = pool.filter((q) => !used.has(q.name)).slice(0, 7);
+        const [c1, c2] = nationKit(country);
+        const team = { country, abbr, c1, c2, list, bench, ovr: Math.round(list.reduce((s, p) => s + p.rating, 0) / 11) };
+        nationCache.set(country, team);
+        return team;
+      }
+
+      let WC = null, WC_TITLES = 0, wcMatch = null;
+      try { const s = JSON.parse(localStorage.getItem(WC_KEY) || "null"); if (s) { WC = s.wc || null; WC_TITLES = s.titles || 0; } } catch (_) { /* */ }
+      if (WC && !WC_NATIONS.includes(WC.nation)) WC = null;
+      const saveWC = () => { try { localStorage.setItem(WC_KEY, JSON.stringify({ wc: WC, titles: WC_TITLES })); } catch (_) { /* */ } };
+      const GROUP_ROUNDS = [[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]];
+      const GROUP_NAMES = ["Α", "Β", "Γ", "Δ"];
+
+      function newWC(nation) {
+        const others = shuffle(WC_NATIONS.filter((c) => c !== nation));
+        const groups = [[nation, ...others.slice(0, 3)], others.slice(3, 7), others.slice(7, 11), others.slice(11, 15)];
+        WC = { nation, groups, round: 0, results: {}, stage: "group", ko: null, champ: null, out: false };
+        saveWC();
+      }
+
+      const wcOvr = (c) => nationTeam(c).ovr + (c === WC.nation ? 0 : DIFFS[MX.diff][1] / 2);
+      function wcSim(a, b, ko) {
+        const ra = wcOvr(a), rb = wcOvr(b);
+        const g = [poisson(1.3 * Math.exp((ra - rb) / 13)), poisson(1.3 * Math.exp((rb - ra) / 13))];
+        const m = { a, b, g };
+        if (ko && g[0] === g[1]) {
+          const aw = Math.random() < 0.5 + (ra - rb) / 60;
+          const w = 3 + Math.floor(Math.random() * 3), l = Math.max(0, w - 1 - Math.floor(Math.random() * 2));
+          m.pens = aw ? [w, l] : [l, w];
+        }
+        if (ko) m.w = g[0] !== g[1] ? (g[0] > g[1] ? a : b) : (m.pens[0] > m.pens[1] ? a : b);
+        return m;
+      }
+
+      function wcTable(gi) {
+        const rows = WC.groups[gi].map((c) => ({ c, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 }));
+        const row = (c) => rows.find((r) => r.c === c);
+        Object.entries(WC.results).forEach(([key, m]) => {
+          if (!key.startsWith(`g${gi}:`)) return;
+          const A = row(m.a), B = row(m.b);
+          A.p++; B.p++; A.gf += m.g[0]; A.ga += m.g[1]; B.gf += m.g[1]; B.ga += m.g[0];
+          if (m.g[0] > m.g[1]) { A.w++; B.l++; A.pts += 3; } else if (m.g[0] < m.g[1]) { B.w++; A.l++; B.pts += 3; } else { A.d++; B.d++; A.pts++; B.pts++; }
+        });
+        return rows.sort((x, y) => y.pts - x.pts || (y.gf - y.ga) - (x.gf - x.ga) || y.gf - x.gf || x.c.localeCompare(y.c, "el"));
+      }
+
+      // Ο επόμενος αγώνας μου (ή null αν τελείωσε/αποκλείστηκα)
+      function wcNext() {
+        if (!WC || WC.champ || WC.out) return null;
+        if (WC.stage === "group") {
+          const pair = GROUP_ROUNDS[WC.round].find((p) => p.includes(0));
+          const [i, j] = pair, g = WC.groups[0];
+          const opp = i === 0 ? g[j] : g[i];
+          return { a: WC.nation, b: opp, ko: false, label: `Όμιλος ${GROUP_NAMES[0]} • αγώνας ${WC.round + 1}/3` };
+        }
+        const list = WC.ko[WC.stage];
+        const m = list.find((x) => (x.a === WC.nation || x.b === WC.nation) && !x.w);
+        if (!m) return null;
+        const label = { qf: "Προημιτελικός", sf: "Ημιτελικός", f: "ΤΕΛΙΚΟΣ" }[WC.stage];
+        return { a: WC.nation, b: m.a === WC.nation ? m.b : m.a, ko: true, label, ref: m };
+      }
+
+      function wcMatchCfg() {
+        const me = nationTeam(wcMatch.a), op = nationTeam(wcMatch.b);
+        const adj = DIFFS[MX.diff][1] / 2;
+        const oppList = op.list.map((p) => Object.assign({}, p, { rating: clamp(Math.round(p.rating + adj), 55, 99) }));
+        return { wc: true, my: { formation: WC_FORM, list: me.list, bench: me.bench }, opp: { formation: WC_FORM, list: oppList },
+          myTeam: { name: me.country, abbr: me.abbr, c1: me.c1, c2: me.c2 }, oppTeam: { name: op.country, abbr: op.abbr, c1: op.c1, c2: op.c2 } };
+      }
+
+      function playWC() {
+        const m = wcNext();
+        if (!m) return;
+        cupMatch = null; wcMatch = null;
+        wcMatch = m;
+        startMatch();
+      }
+
+      function wcBuildKO(stage, pairs) { WC.ko = WC.ko || {}; WC.ko[stage] = pairs.map(([a, b]) => ({ a, b })); WC.stage = stage; }
+      function wcSimRestOfStage() {
+        WC.ko[WC.stage].forEach((m, i) => { if (!m.w) WC.ko[WC.stage][i] = wcSim(m.a, m.b, true); });
+      }
+      function wcAdvance() {
+        // μετά από κάθε φάση νοκ-άουτ: η επόμενη φάση
+        const winners = WC.ko[WC.stage].map((m) => m.w);
+        if (WC.stage === "qf") wcBuildKO("sf", [[winners[0], winners[1]], [winners[2], winners[3]]]);
+        else if (WC.stage === "sf") wcBuildKO("f", [[winners[0], winners[1]]]);
+        else if (WC.stage === "f") { WC.champ = winners[0]; WC.stage = "done"; }
+      }
+      function wcFinishWithoutMe() {
+        while (!WC.champ) { wcSimRestOfStage(); wcAdvance(); }
+      }
+
+      // Μετά από αγώνα μου στο Μουντιάλ: ενημέρωση και [τίτλος, μήνυμα]
+      function wcAfterMatch(score) {
+        const m = wcMatch;
+        let title, msg;
+        if (!m.ko) {
+          const gi = 0;
+          WC.results[`g${gi}:${WC.round}:${m.b}`] = { a: m.a, b: m.b, g: score.slice() };
+          // οι άλλοι αγώνες της αγωνιστικής
+          WC.groups.forEach((grp, g) => GROUP_ROUNDS[WC.round].forEach(([i, j]) => {
+            if (g === 0 && (i === 0 || j === 0)) return;
+            const r = wcSim(grp[i], grp[j], false);
+            WC.results[`g${g}:${WC.round}:${grp[i]}-${grp[j]}`] = r;
+          }));
+          WC.round++;
+          const res = score[0] > score[1] ? "Νίκη! 🏆" : score[0] === score[1] ? "Ισοπαλία" : "Ήττα";
+          title = res;
+          msg = `Όμιλος ${GROUP_NAMES[0]}: αγώνας ${WC.round}/3.`;
+          if (WC.round >= 3) {
+            const t = [0, 1, 2, 3].map(wcTable);
+            const pos = t[0].findIndex((r) => r.c === WC.nation);
+            wcBuildKO("qf", [[t[0][0].c, t[1][1].c], [t[1][0].c, t[0][1].c], [t[2][0].c, t[3][1].c], [t[3][0].c, t[2][1].c]]);
+            if (pos <= 1) { title = "Στους 8! 🎉"; msg = `Τελείωσες ${pos + 1}ος στον όμιλο και πέρασες στα προημιτελικά!`; }
+            else { WC.out = true; wcFinishWithoutMe(); title = "Αποκλεισμός"; msg = `Τελείωσες ${pos + 1}ος στον όμιλο. Το Μουντιάλ το πήρε: ${WC.champ}.`; }
+          }
+        } else {
+          const ref = m.ref;
+          ref.g = score.slice();
+          if (G.pen && G.pen.done) ref.pens = G.pen.score.slice();
+          ref.w = score[0] !== score[1] ? (score[0] > score[1] ? m.a : m.b) : (ref.pens[0] > ref.pens[1] ? m.a : m.b);
+          if (ref.a !== m.a) { ref.g.reverse(); if (ref.pens) ref.pens.reverse(); } // το ref έχει τη δική του σειρά
+          const won = ref.w === WC.nation;
+          const stageName = { qf: "προημιτελικό", sf: "ημιτελικό", f: "τελικό" }[WC.stage];
+          wcSimRestOfStage();
+          if (WC.stage === "f") {
+            wcAdvance();
+            if (won) { WC_TITLES++; title = "ΠΑΓΚΟΣΜΙΟΣ ΠΡΩΤΑΘΛΗΤΗΣ! 🌍🏆"; msg = `Η ${WC.nation} κατέκτησε το Μουντιάλ!`; }
+            else { WC.out = true; title = "Χαμένος τελικός"; msg = `Το Μουντιάλ το πήρε: ${WC.champ}.`; }
+          } else if (won) {
+            wcAdvance();
+            title = "Πρόκριση! 🎉"; msg = `Νίκη στον ${stageName}. Επόμενος: ${wcNext() ? wcNext().b : "—"}.`;
+          } else {
+            WC.out = true; wcAdvance(); wcFinishWithoutMe();
+            title = "Αποκλεισμός"; msg = `Αποκλείστηκες στον ${stageName}. Το Μουντιάλ το πήρε: ${WC.champ}.`;
+          }
+        }
+        saveWC();
+        return [title, msg];
+      }
+
+      function renderWC() {
+        const box = $("wc");
+        if (!box) return;
+        const chips = $("wc-nations");
+        if (!chips.querySelector(".chip")) {
+          WC_NATIONS.forEach((c) => {
+            const chip = make("button", "chip");
+            chip.type = "button"; chip.dataset.nation = c;
+            const f = flagImg(c); if (f) chip.append(f);
+            chip.append(`${c} `, make("span", "count", String(nationTeam(c).ovr)));
+            chip.addEventListener("click", () => {
+              if (WC && !WC.champ && !WC.out && WC.round + (WC.ko ? 1 : 0) > 0 && !confirm("Να ξεκινήσει νέο Μουντιάλ; Το τωρινό θα χαθεί.")) return;
+              newWC(c); renderWC();
+            });
+            chips.append(chip);
+          });
+        }
+        chips.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", !!WC && c.dataset.nation === WC.nation));
+        const body = $("wc-body");
+        if (!WC) {
+          body.replaceChildren(make("div", "cup-sub", "Διάλεξε την εθνική σου ομάδα για να ξεκινήσει το Μουντιάλ. Ο αριθμός είναι η βαθμολογία της ομάδας."));
+          $("wc-play").disabled = true; $("wc-play").textContent = "Παίξε ▶"; $("wc-msg").textContent = "";
+          $("wc-titles").textContent = WC_TITLES ? `Μουντιάλ που κατέκτησες: ${WC_TITLES} 🌍🏆` : "";
+          return;
+        }
+        // όμιλοι
+        const groups = make("div", "wc-groups");
+        WC.groups.forEach((grp, gi) => {
+          const t = make("div", "wc-group");
+          t.append(make("h4", "", `Όμιλος ${GROUP_NAMES[gi]}`));
+          const tbl = make("table", "wc-table");
+          const head = make("tr", "");
+          ["", "Α", "Ν", "Ι", "Η", "ΓΔ", "Β"].forEach((h) => head.append(make("th", "", h)));
+          tbl.append(head);
+          wcTable(gi).forEach((r, i) => {
+            const tr = make("tr", (r.c === WC.nation ? "me " : "") + (i < 2 && WC.round >= 3 ? "q" : ""));
+            const name = make("td", "wc-name");
+            const f = flagImg(r.c); if (f) name.append(f);
+            name.append(r.c);
+            tr.append(name);
+            [r.p, r.w, r.d, r.l, `${r.gf}-${r.ga}`, r.pts].forEach((v) => tr.append(make("td", "", String(v))));
+            tbl.append(tr);
+          });
+          t.append(tbl);
+          groups.append(t);
+        });
+        const parts = [groups];
+        // νοκ-άουτ
+        if (WC.ko) {
+          const ko = make("div", "wc-ko");
+          [["qf", "Προημιτελικά"], ["sf", "Ημιτελικά"], ["f", "Τελικός"]].forEach(([st, label]) => {
+            if (!WC.ko[st]) return;
+            const col = make("div", "cup-col");
+            col.append(make("h4", "", label));
+            WC.ko[st].forEach((m) => {
+              const boxm = make("div", "cup-match");
+              [[m.a, 0], [m.b, 1]].forEach(([c, s]) => {
+                const r = make("div", "cup-row" + (c === WC.nation ? " me" : "") + (m.w && m.w !== c ? " lost" : ""));
+                const f = flagImg(c);
+                r.append(f || make("span", "", ""), make("span", "cup-name", c), make("span", "cup-ovr", String(nationTeam(c).ovr)), make("span", "cup-goals", m.g ? String(m.g[s]) : ""));
+                boxm.append(r);
+              });
+              if (m.pens) boxm.append(make("div", "cup-pens", `πέναλτι ${m.pens[0]}-${m.pens[1]}`));
+              col.append(boxm);
+            });
+            ko.append(col);
+          });
+          if (WC.champ) ko.append(make("div", "cup-champ", `🏆 Παγκόσμιος πρωταθλητής: ${WC.champ}`));
+          parts.push(ko);
+        }
+        body.replaceChildren(...parts);
+        const next = wcNext();
+        const play = $("wc-play");
+        play.disabled = !next;
+        play.textContent = next ? `Παίξε: ${next.a} – ${next.b} ▶` : "Τέλος Μουντιάλ";
+        $("wc-msg").textContent = next ? next.label : WC.champ === WC.nation ? "Είσαι παγκόσμιος πρωταθλητής! 🌍🏆" : `Τέλος. Πρωταθλητής: ${WC.champ || "—"}`;
+        $("wc-titles").textContent = WC_TITLES ? `Μουντιάλ που κατέκτησες: ${WC_TITLES} 🌍🏆` : "";
+      }
+
       /* ======== Μηχανή αγώνα ======== */
       const W = 105, H = 68, GOAL_HALF = 4.4, PR = 0.95, BR = 0.42;
       const stage = $("match-stage"), canvas = $("match-canvas"), ctx = canvas.getContext("2d");
@@ -3258,8 +3609,25 @@
           fx: team === 0 ? 1 : -1, fy: 0, stun: 0, num: 0 };
       }
 
+      // Μουντιάλ: και οι δύο πλευρές είναι εθνικές ομάδες (λίστες παικτών + σύστημα)
+      function buildSide(team, side, players) {
+        const rows = FORMATIONS[side.formation];
+        let i = 0;
+        rows.forEach((row, ri) => row.forEach((role, j) => {
+          const p = side.list[i++];
+          players.push(makePlayer(team, p, p.rating, rows, ri, j, role));
+        }));
+      }
+
       function buildTeams(online) {
         const players = [];
+        if (online && online.wc) {
+          buildSide(0, online.my, players);
+          buildSide(1, online.opp, players);
+          players.forEach((p, i) => { p.num = (i % 11) + 1; });
+          players.bench = online.my.bench || [];
+          return players;
+        }
         // εγώ
         const myRows = FORMATIONS[state.team.formation];
         const xi = myMatchXI();
@@ -3269,6 +3637,13 @@
           const p = x.p || { short: "?", name: "?", rating: 70 };
           players.push(makePlayer(0, p, p.rating, myRows, ri, j, role));
         }));
+        // πάγκος: οι καλύτεροι διαθέσιμοι (1 τερματοφύλακας + 6 παίκτες) για τις αλλαγές στο ημίχρονο
+        {
+          const used = new Set(xi.map((x) => x.p && x.p.name));
+          const pool = PLAYERS.filter((q) => !used.has(q.name)).sort((a, c) => c.rating - a.rating);
+          const take = (pos, n) => pool.filter((q) => q.pos === pos).slice(0, n);
+          players.bench = [...take("Τερματοφύλακας", 1), ...take("Αμυντικός", 2), ...take("Μέσος", 2), ...take("Επιθετικός", 2)];
+        }
         // online: η 11άδα του φίλου (ονόματα παικτών + σύστημα που μας έστειλε)
         if (online) {
           const rows = FORMATIONS[online.formation] || FORMATIONS["4-3-3"];
@@ -3305,13 +3680,17 @@
         return players;
       }
 
-      let pendingOnline = null; // ρυθμίσεις online αγώνα (μόνο για τον host)
+      let pendingOnline = null; // ρυθμίσεις online αγώνα (μόνο για τον host) ή αγώνα Μουντιάλ
       function startMatch() {
-        const online = pendingOnline;
+        let online = pendingOnline;
         pendingOnline = null;
-        const opp = online ? { name: online.friendName, abbr: shortTag(online.friendName), c1: "#3b82f6", c2: "#0b2a5b", key: "NET" } : matchOpp();
-        const oppColor = colorDist(opp.c1, "#f2c94c") < 140 ? (colorDist(opp.c2, "#f2c94c") < 140 ? "#ffffff" : opp.c2) : opp.c1;
-        const dur = online ? online.dur : MX.dur;
+        if (!online && wcMatch) online = wcMatchCfg(); // αγώνας Μουντιάλ (και «Ρεβάνς» δεν υπάρχει εκεί)
+        const wc = online && online.wc ? online : null;
+        if (wc) online = wc;
+        const opp = wc ? wc.oppTeam : online ? { name: online.friendName, abbr: shortTag(online.friendName), c1: "#3b82f6", c2: "#0b2a5b", key: "NET" } : matchOpp();
+        const myColor = wc ? wc.myTeam.c1 : "#f2c94c";
+        let oppColor = colorDist(opp.c1, myColor) < 140 ? (colorDist(opp.c2, myColor) < 140 ? (colorDist("#ffffff", myColor) < 140 ? "#111111" : "#ffffff") : opp.c2) : opp.c1;
+        const dur = online && !wc ? online.dur : MX.dur;
         G = {
           opp, oppColor, oppTrim: oppColor === opp.c1 ? opp.c2 : opp.c1,
           players: buildTeams(online),
@@ -3320,13 +3699,19 @@
           stats: { shots: [0, 0], onTarget: [0, 0], passes: [0, 0], poss: [0, 0] },
           clock: 0, duration: dur * 60, endAt: dur * 60, et: false, ctrl: null, charging: false, charge: 0,
           paused: false, over: false, banner: "", bannerT: 0, restartT: 0, aiT: 0,
-          diff: online ? 1 : DIFFS[MX.diff][2],
-          assist: online ? 0 : ASSIST[MX.diff],
+          diff: online && !wc ? 1 : DIFFS[MX.diff][2],
+          assist: online && !wc ? 0 : ASSIST[MX.diff],
           autoplay: false
         };
-        if (online) {
+        G.bench = (G.players.bench || []).slice();
+        G.roster = G.players.slice(); // όλοι οι παίκτες (και όσοι αποβληθούν) — για το online
+        if (wc) {
+          G.wc = true;
+          G.myColor = wc.myTeam.c1; G.myTrim = wc.myTeam.c2;
+          G.hud = [wc.myTeam.abbr, wc.oppTeam.abbr];
+        } else if (online) {
           Object.assign(G, { online: true, netHost: true, netIn: { x: 0, y: 0, sp: false }, netEv: [], netLast: 0, ctrl1: null, charging1: false, charge1: 0,
-            hud: ["ΕΓΩ", opp.abbr] });
+            hud: ["ΕΓΩ", opp.abbr], tour: online.tour || null });
         }
         stage.classList.remove("hidden");
         stage.classList.toggle("touch", window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window);
@@ -3559,6 +3944,7 @@
           G.fx = G.fx.filter((f) => f.life > 0);
         }
         if (G.flash > 0) G.flash -= dt;
+        if (G.cardBannerT > 0) G.cardBannerT -= dt;
         if (G.pen) { updatePen(dt); return; }
         // κίνηση ποδιών και περιστροφή μπάλας (μόνο για τα γραφικά)
         G.players.forEach((p) => { p.anim = (p.anim || 0) + Math.hypot(p.vx, p.vy) * dt * 1.9; });
@@ -3575,7 +3961,11 @@
         }
         G.clock += dt;
         if (G.bannerT > 0) G.bannerT -= dt;
+        if (G.headerReq > 0) G.headerReq -= dt;
+        if (G.headerReq1 > 0) G.headerReq1 -= dt;
         if (G.clock >= G.endAt) { endMatch(); return; }
+        // ημίχρονο (μία φορά, στη μέση της κανονικής διάρκειας)
+        if (!G.halfDone && !G.et && G.clock >= G.duration / 2 && G.clock < G.duration) { halfTime(); return; }
         if (b.owner) G.stats.poss[b.owner.team] += dt;
         if (G.charging) G.charge = Math.min(1, G.charge + dt * 1.05);
         if (G.charging1) G.charge1 = Math.min(1, G.charge1 + dt * 1.05);
@@ -3676,8 +4066,10 @@
           const f = Math.pow(b.shot ? 0.72 : 0.45, dt); // τα σουτ κρατούν ταχύτητα για να φτάνουν από μακριά
           b.vx *= f; b.vy *= f;
           if (Math.hypot(b.vx, b.vy) < 0.4) { b.vx = b.vy = 0; b.shot = null; }
+          // κεφαλιές σε ψηλή μπάλα (σέντρα/κόρνερ)
+          if (b.high && b.cool <= 0) tryHeaders(dt);
           // πιάνει τη μπάλα ο κοντινότερος
-          if (b.cool <= 0) {
+          if (!b.owner && b.cool <= 0) {
             let best = null, bd = 1.25;
             G.players.forEach((p) => {
               if (p.stun > 0) return;
@@ -3722,7 +4114,7 @@
         G.score[team]++;
         const by = b.last;
         let label;
-        if (by && by.team === team) label = by.data.short;
+        if (by && by.team === team) label = by.data.short + (b.shot && b.shot.header ? " (κεφ.)" : "");
         else label = (by ? by.data.short : "?") + " (αυτογκόλ)";
         const minute = Math.max(1, Math.round(matchMinute(true)));
         G.scorers[team].push(`${label} ${minute}'`);
@@ -3734,6 +4126,147 @@
         sfx.goal();
         confetti(team === 0 ? W - 1 : 1, 34, team === 0 ? ["#f2c94c", "#ffffff", "#d4af6a"] : [G.oppColor, G.oppTrim, "#ffffff"], team === 0 ? -1 : 1);
         G.flash = team === 0 ? 0.35 : 0.15;
+      }
+
+      /* ======== Κεφαλιές ======== */
+      function tryHeaders(dt) {
+        const b = G.ball;
+        const sp = Math.hypot(b.vx, b.vy);
+        if (sp < 4) return;
+        for (const p of G.players) {
+          if (p.gk || p.stun > 0 || dist(p, b) > 1.7) continue;
+          const goalX = p.team === 0 ? W : 0;
+          const nearGoal = Math.abs(p.x - goalX) < 20 && Math.abs(p.y - 34) < 18;
+          const human = p === G.ctrl || (G.online && p === G.ctrl1);
+          if (human) {
+            const req = p === G.ctrl ? G.headerReq > 0 : G.headerReq1 > 0;
+            if (req && nearGoal) { header(p); return; }
+            continue; // ο άνθρωπος αποφασίζει: Space = κεφαλιά, αλλιώς την κοντρολάρει
+          }
+          if (b.cross === p.team && nearGoal) {
+            if (Math.random() < 0.55) { header(p); return; }
+          } else if (b.cross !== undefined && b.cross !== null && b.cross !== p.team && Math.abs(p.x - (p.team === 0 ? 0 : W)) < 20) {
+            if (Math.random() < 0.6) { clearHeader(p); return; } // ο αμυντικός διώχνει με κεφαλιά
+          }
+        }
+      }
+
+      function header(p) {
+        const b = G.ball;
+        const goalX = p.team === 0 ? W + 1 : -1;
+        const skill = (p.rating - 60) / 40;
+        let err = gauss() * (3.0 - skill * 1.4);
+        if (p.team === 0 && !G.online) err *= 1 - 0.4 * G.assist; else if (!G.online) err *= 1 + (1 - G.diff) * 0.6;
+        // σημαδεύει τη γωνία μακριά από τον τερματοφύλακα
+        const gk = G.players.find((q) => q.gk && q.team !== p.team);
+        const aimY = 34 + (gk && gk.y > 34 ? -2.4 : 2.4);
+        const ty = aimY + err;
+        G.stats.shots[p.team]++;
+        if (Math.abs(ty - 34) < GOAL_HALF) G.stats.onTarget[p.team]++;
+        kick(p, goalX, ty, 20 + skill * 6, true);
+        b.high = false;
+        b.shot.dist = Math.hypot(goalX - p.x, 34 - p.y);
+        b.shot.header = true;
+        G.headerReq = 0; G.headerReq1 = 0;
+        G.banner = "Κεφαλιά!"; G.bannerT = 0.7;
+      }
+
+      function clearHeader(p) {
+        const b = G.ball;
+        const dir = p.team === 0 ? 1 : -1;
+        kick(p, p.x + dir * (14 + Math.random() * 8), clamp(p.y + (Math.random() - 0.5) * 30, 4, H - 4), 18, false);
+        b.high = true;
+      }
+
+      /* ======== Κάρτες ======== */
+      function giveCard(p) {
+        G.stats.cards = G.stats.cards || { y: [0, 0], r: [0, 0] };
+        const r = Math.random();
+        let red = r < 0.03; // σπάνια: απευθείας κόκκινη
+        const yellow = !red && r < 0.3;
+        if (!red && !yellow) return null;
+        if (yellow) {
+          G.stats.cards.y[p.team]++;
+          p.yellow = (p.yellow || 0) + 1;
+          if (p.yellow >= 2) red = true; // δεύτερη κίτρινη = κόκκινη
+        }
+        if (red) { G.stats.cards.r[p.team]++; sendOff(p); return p.yellow >= 2 ? "second" : "red"; }
+        return "yellow";
+      }
+
+      function sendOff(p) {
+        p.off = true;
+        G.players = G.players.filter((q) => q !== p);
+        p.x = -50; p.y = -50; p.vx = p.vy = 0;
+        if (G.ball.owner === p) G.ball.owner = null;
+        if (G.ctrl === p) { G.ctrl = null; const m = G.players.filter((q) => q.team === 0 && !q.gk).sort((a, c) => dist(a, G.ball) - dist(c, G.ball))[0]; if (m && !G.autoplay) G.ctrl = m; }
+        if (G.ctrl1 === p) { G.ctrl1 = G.players.filter((q) => q.team === 1 && !q.gk).sort((a, c) => dist(a, G.ball) - dist(c, G.ball))[0] || null; }
+        if (G.cornerTaker === p) G.cornerTaker = null;
+      }
+
+      /* ======== Ημίχρονο με αλλαγές ======== */
+      const MAX_SUBS = 5;
+      function halfTime() {
+        G.halfDone = true;
+        G.charging = false; G.charging1 = false;
+        sfx.whistle();
+        const resume = () => {
+          $("mt-overlay").classList.add("hidden");
+          G.paused = false; G.halftime = false;
+          G.banner = "Β' ΗΜΙΧΡΟΝΟ"; G.bannerT = 1.5;
+          G.restartT = 0.01; G.nextKick = 1;
+          lastT = performance.now();
+        };
+        // χωρίς παράθυρο σε online και σε αυτόματο παιχνίδι
+        if (G.autoplay || G.online || G.netGuest) { G.banner = "ΗΜΙΧΡΟΝΟ"; G.bannerT = 1.5; G.restartT = 1.5; G.nextKick = 1; return; }
+        G.paused = true; G.halftime = true;
+        G.halfResume = resume;
+        renderHalfTime();
+      }
+
+      function renderHalfTime() {
+        const body = document.createDocumentFragment();
+        body.append(make("div", "mt-score", `${G.score[0]} - ${G.score[1]}`));
+        const subsLeft = MAX_SUBS - (G.subs || 0);
+        body.append(make("div", "mt-scorers", `Αλλαγές: πάτα έναν παίκτη σου και μετά έναν από τον πάγκο (απομένουν ${subsLeft}).`));
+        const wrap = make("div", "ht-wrap");
+        const onPitch = make("div", "ht-col");
+        onPitch.append(make("h4", "", "Στο γήπεδο"));
+        G.players.filter((p) => p.team === 0).forEach((p) => {
+          const b = make("button", "ht-player" + (G.htPick === p ? " active" : ""));
+          b.type = "button";
+          b.dataset.name = p.data.name;
+          b.append(make("span", "ht-pos", (ROLES[p.role] || ["?"])[0]), make("span", "", p.data.short + (p.yellow ? " 🟨" : "")), make("b", "", String(p.rating)));
+          b.addEventListener("click", () => { G.htPick = G.htPick === p ? null : p; renderHalfTime(); });
+          onPitch.append(b);
+        });
+        const bench = make("div", "ht-col");
+        bench.append(make("h4", "", "Πάγκος"));
+        (G.bench || []).forEach((q) => {
+          const b = make("button", "ht-player bench");
+          b.type = "button";
+          b.dataset.name = q.name;
+          b.disabled = !G.htPick || subsLeft <= 0;
+          b.append(make("span", "ht-pos", POS_ABBR[q.pos] || ""), make("span", "", q.short), make("b", "", String(q.rating)));
+          b.addEventListener("click", () => doSub(G.htPick, q));
+          bench.append(b);
+        });
+        wrap.append(onPitch, bench);
+        body.append(wrap);
+        if (G.subLog && G.subLog.length) body.append(make("div", "mt-scorers", "Έγιναν: " + G.subLog.join(" • ")));
+        showOverlay("Ημίχρονο", body, [["Β' ημίχρονο ▶", () => G.halfResume(), true]]);
+      }
+
+      function doSub(out, inP) {
+        if (!out || (G.subs || 0) >= MAX_SUBS) return;
+        G.bench = G.bench.filter((q) => q !== inP);
+        G.bench.push(out.data);
+        G.subLog = G.subLog || [];
+        G.subLog.push(`${out.data.short} ⇄ ${inP.short}`);
+        out.data = inP; out.rating = inP.rating; out.yellow = 0; out.stun = 0;
+        G.subs = (G.subs || 0) + 1;
+        G.htPick = null;
+        renderHalfTime();
       }
 
       /* ======== Κόρνερ ======== */
@@ -3824,6 +4357,12 @@
         if (G.pen || G.restartT > 0 || G.over) return;
         G.stats.fouls = G.stats.fouls || [0, 0];
         G.stats.fouls[fouler.team]++;
+        const card = giveCard(fouler);
+        if (card) {
+          const who = fouler.data.short;
+          G.cardBanner = card === "yellow" ? `🟨 Κίτρινη: ${who}` : card === "second" ? `🟨🟥 Δεύτερη κίτρινη: ${who}` : `🟥 Κόκκινη: ${who}`;
+          G.cardBannerT = 2.5;
+        }
         const team = victim.team, goalX = team === 0 ? W : 0;
         const spot = { x: clamp(victim.x, 1, W - 1), y: clamp(victim.y, 1, H - 1) };
         const inBox = Math.abs(spot.x - goalX) < 16.5 && Math.abs(spot.y - 34) < 20.15;
@@ -4047,7 +4586,7 @@
       /* Διαγωνισμός φάουλ: 5 ελεύθερα ο καθένας από τυχαίες θέσεις έξω από την περιοχή */
       const FK_ROUNDS = 5;
       function startFreeKicks() {
-        cupMatch = null;
+        cupMatch = null; wcMatch = null;
         startMatch();
         G.fkOnly = true;
         G.fkSeries = { kicks: [[], []] };
@@ -4081,7 +4620,7 @@
       }
 
       function startPenalties() {
-        cupMatch = null;
+        cupMatch = null; wcMatch = null;
         startMatch();
         G.penOnly = true;
         startShootout();
@@ -4107,10 +4646,12 @@
 
       function endMatch() {
         // ισοπαλία σε αγώνα τουρνουά → παράταση → πέναλτι που τα παίζεις εσύ
-        if (cupMatch && G.score[0] === G.score[1] && !G.pen) {
+        const knockout = cupMatch || (wcMatch && wcMatch.ko);
+        if (knockout && G.score[0] === G.score[1] && !G.pen) {
           if (!G.et) { startExtraTime(); return; }
           startShootout(); return;
         }
+        if (G.online && G.tour && G.score[0] === G.score[1] && !G.et) { startExtraTime(); return; } // τουρνουά φίλων: παράταση
         if (G.online) { netHostEnd(); return; }
         G.over = true;
         G.charging = false;
@@ -4129,18 +4670,28 @@
         if (cupMatch) {
           [result, cupMsg] = cupAfterMatch(G.score);
           body.append(make("div", "mt-scorers", cupMsg));
+        } else if (wcMatch) {
+          [result, cupMsg] = wcAfterMatch(G.score);
+          body.append(make("div", "mt-scorers", cupMsg));
         }
         const stats = make("div", "mt-stats");
         [["Κατοχή", `${poss}%`, `${100 - poss}%`], ["Σουτ", G.stats.shots[0], G.stats.shots[1]],
           ["Στην εστία", G.stats.onTarget[0], G.stats.onTarget[1]], ["Πάσες", G.stats.passes[0], G.stats.passes[1]],
-          ["Κόρνερ", (G.stats.corners || [0, 0])[0], (G.stats.corners || [0, 0])[1]]]
+          ["Κόρνερ", (G.stats.corners || [0, 0])[0], (G.stats.corners || [0, 0])[1]],
+          ["Κάρτες", cardsText(0), cardsText(1)]]
           .forEach(([k, x, y]) => stats.append(make("span", "", String(x)), make("span", "", k), make("span", "", String(y))));
         body.append(stats);
         const sc = make("div", "mt-scorers");
-        sc.append(make("div", "", "Εγώ: " + (G.scorers[0].join(", ") || "—")), make("div", "", `${G.opp.name}: ` + (G.scorers[1].join(", ") || "—")));
+        sc.append(make("div", "", (G.wc ? G.hud[0] : "Εγώ") + ": " + (G.scorers[0].join(", ") || "—")), make("div", "", `${G.opp.name}: ` + (G.scorers[1].join(", ") || "—")));
         body.append(sc);
         if (cupMatch) showOverlay(result, body, [["Συνέχεια στο τουρνουά ▶", exitMatch, true]]);
+        else if (wcMatch) showOverlay(result, body, [["Συνέχεια στο Μουντιάλ ▶", exitMatch, true]]);
         else showOverlay(result, body, [["Ρεβάνς", startMatch, true], ["Πίσω", exitMatch, false]]);
+      }
+
+      function cardsText(team) {
+        const c = G.stats.cards || { y: [0, 0], r: [0, 0] };
+        return `🟨${c.y[team]} 🟥${c.r[team]}`;
       }
 
       function showOverlay(title, body, actions) {
@@ -4156,7 +4707,7 @@
       }
 
       function togglePause(force) {
-        if (!G || G.over) return;
+        if (!G || G.over || G.halftime) return;
         if (G.online || G.netGuest) { // online δεν υπάρχει παύση: μόνο έξοδος
           if (force === true) return;
           showOverlay("Online αγώνας", make("div", "mt-scorers", "Ο αγώνας συνεχίζεται κανονικά για τον φίλο σου."),
@@ -4178,7 +4729,7 @@
         if (G && (G.online || G.netGuest)) netLeaveMatch();
         cancelAnimationFrame(rafId);
         G = null;
-        cupMatch = null;
+        cupMatch = null; wcMatch = null;
         $("mt-taker").classList.add("hidden");
         stage.classList.add("hidden");
         $("mt-overlay").classList.add("hidden");
@@ -4203,7 +4754,9 @@
           return;
         }
         if (act === "shoot") {
-          if (has) { G.charging = true; G.charge = 0; } else tryTackle(p);
+          if (has) { G.charging = true; G.charge = 0; }
+          else if (!b.owner && b.high) { if (dist(p, b) < 2.2) header(p); else G.headerReq = 0.6; } // κεφαλιά στη σέντρα
+          else tryTackle(p);
         } else if (act === "pass") {
           if (has) { const [x, y] = inputVector(); pass(p, x, y, false); } else switchPlayer();
         } else if (act === "through") {
@@ -4281,9 +4834,15 @@
 
       $("mt-pause").addEventListener("click", () => togglePause());
       $("mt-sound").addEventListener("click", () => { MX.sound = !MX.sound; saveMX(); $("mt-sound").textContent = MX.sound ? "🔊" : "🔇"; });
-      $("mx-play").addEventListener("click", () => { cupMatch = null; startMatch(); });
+      $("mx-play").addEventListener("click", () => { cupMatch = null; wcMatch = null; startMatch(); });
       $("cup-play").addEventListener("click", playCup);
       $("mx-pens").addEventListener("click", startPenalties);
+      $("wc-play").addEventListener("click", playWC);
+      $("wc-new").addEventListener("click", () => {
+        if (!WC) return;
+        if (!WC.champ && !WC.out && !confirm("Να ξεκινήσει νέο Μουντιάλ με την ίδια ομάδα; Το τωρινό θα χαθεί.")) return;
+        newWC(WC.nation); renderWC();
+      });
       $("mx-fks").addEventListener("click", startFreeKicks);
       $("cup-new").addEventListener("click", () => { newCup(CUP ? CUP.comp : MX.league); renderCup(); });
       $("mx-edit").addEventListener("click", () => setMode("team"));
@@ -4435,6 +4994,7 @@
       function kitOf(p) {
         const isMe = p.team === 0;
         if (p.gk) return { shirt: isMe ? "#3ec46d" : "#a855f7", trim: isMe ? "#14532d" : "#3b0764", socks: "#222" };
+        if (isMe && G.myColor) return { shirt: G.myColor, trim: G.myTrim, socks: G.myTrim };
         return isMe ? { shirt: "#f2c94c", trim: "#5a4508", socks: "#1d1d1d" } : { shirt: G.oppColor, trim: G.oppTrim, socks: G.oppTrim };
       }
 
@@ -4500,7 +5060,8 @@
         const minute = Math.floor(matchMinute(false));
         const x = 12, y = 10, hh = 38;
         ctx.font = "800 15px Inter, sans-serif";
-        const [nameL, nameR] = G.hud || ["ΕΓΩ", G.opp.abbr];
+        const reds = (G.stats.cards || { r: [0, 0] }).r;
+        const [nameL, nameR] = (G.hud || ["ΕΓΩ", G.opp.abbr]).map((n, i) => n + (reds[i] ? " " + "🟥".repeat(Math.min(3, reds[i])) : ""));
         const oppW = ctx.measureText(nameR).width;
         const leftW = Math.max(52, ctx.measureText(nameL).width + 30);
         const total = leftW + 62 + oppW + 30 + 56;
@@ -4512,7 +5073,7 @@
         ctx.restore();
         let cx = x;
         // εγώ
-        ctx.fillStyle = "#f2c94c"; rrect(ctx, cx + 6, y + 6, 8, hh - 12, 3); ctx.fill();
+        ctx.fillStyle = G.myColor || "#f2c94c"; rrect(ctx, cx + 6, y + 6, 8, hh - 12, 3); ctx.fill();
         ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
         ctx.fillText(nameL, cx + 20, y + hh / 2 + 1);
         cx += leftW;
@@ -4532,6 +5093,19 @@
         ctx.fillStyle = "rgba(255,255,255,0.08)"; rrect(ctx, cx, y + 4, 50, hh - 8, 6); ctx.fill();
         ctx.fillStyle = "#d4af6a"; ctx.textAlign = "center";
         ctx.fillText(`${minute}'`, cx + 25, y + hh / 2 + 1);
+      }
+
+      // μικρό μήνυμα για κάρτες (κάτω από τον πίνακα σκορ)
+      function drawCardBanner(w, y) {
+        if (!(G.cardBannerT > 0 && G.cardBanner)) return;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, G.cardBannerT / 0.4);
+        ctx.font = "800 16px Inter, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        const tw = ctx.measureText(G.cardBanner).width + 30;
+        ctx.fillStyle = "rgba(10,14,22,0.88)"; rrect(ctx, w / 2 - tw / 2, y, tw, 34, 9); ctx.fill();
+        ctx.fillStyle = /🟥/.test(G.cardBanner) ? "#ff8a8a" : "#ffe066";
+        ctx.fillText(G.cardBanner, w / 2, y + 17);
+        ctx.restore();
       }
 
       function drawBanner(w, h, yPos) {
@@ -4598,7 +5172,7 @@
           ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = Math.max(2, s * 0.2);
           ctx.beginPath(); ctx.ellipse(X(p.x), Y(p.y) + s * 0.2, PR * s * 1.6 * pulse, PR * s * 1.25 * pulse, 0, 0, TAU); ctx.stroke();
         }
-        G.players.slice().sort((a, c) => a.y - c.y).forEach((p) => drawFigure(p, X, Y, s));
+        G.players.filter((p) => !p.off).sort((a, c) => a.y - c.y).forEach((p) => drawFigure(p, X, Y, s));
         drawBall(b, X, Y, s);
         drawFx(X, Y, s);
         // όνομα + βέλος + δύναμη σουτ του παίκτη μου
@@ -4637,6 +5211,7 @@
           ctx.fillStyle = "#f2c94c"; ctx.fillText(tip, w / 2, h - 66);
         }
         drawHUD(w);
+        drawCardBanner(w, 58);
         const attacking = b.owner && b.owner === G.ctrl;
         touchLabels(attacking ? "ΣΟΥΤ" : "ΤΑΚΛΙΝ", attacking ? "ΠΑΣΑ" : "ΑΛΛΑΓΗ", attacking);
         drawBanner(w, h, h / 2);
@@ -4929,6 +5504,7 @@
           const tw = ctx.measureText(who).width + 20;
           ctx.fillStyle = "rgba(10,14,22,0.8)"; rrect(ctx, 12, 54, tw, 26, 7); ctx.fill();
           ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.fillText(who, 22, 68);
+          drawCardBanner(w, 90);
           if (G.flash > 0) { ctx.fillStyle = `rgba(255,255,255,${G.flash * 0.6})`; ctx.fillRect(0, 0, w, h); }
           touchLabels("ΣΟΥΤ", "", false);
           drawBanner(w, h, h * 0.3);
@@ -5085,9 +5661,11 @@
             if ((G && !G.over) || NET.invite || NET.match) { conn.send({ t: "busy" }); return; }
             const name = (friendOf(from) || {}).name || cleanName(m.name) || "Φίλος";
             const dur = DURS.includes(m.dur) ? m.dur : 4;
+            const isTour = m.tour && typeof m.tour === "object";
             NET.invite = { conn, name, dur };
             if (window.__netAutoAccept) { netAcceptInvite(); return; }
-            toast(`⚽ Ο/Η «${name}» σε προσκαλεί σε αγώνα ${dur} λεπτών!`, [["Αποδοχή", netAcceptInvite, true], ["Όχι", netDeclineInvite, false]]);
+            toast(isTour ? `🏆 Τουρνουά φίλων: ο/η «${name}» σε καλεί στον αγώνα σας (${dur} λεπτά)!` : `⚽ Ο/Η «${name}» σε προσκαλεί σε αγώνα ${dur} λεπτών!`,
+              [["Αποδοχή", netAcceptInvite, true], ["Όχι", netDeclineInvite, false]]);
             break;
           }
           case "dm": dmReceive(from, m); break;
@@ -5101,12 +5679,12 @@
             const team = m.team && typeof m.team === "object" ? m.team : {};
             NET.match = conn;
             hideToast();
-            pendingOnline = { friendName: f ? f.name : "Φίλος", friendId: from, dur: MX.dur,
+            pendingOnline = { friendName: f ? f.name : "Φίλος", friendId: from, dur: MX.dur, tour: NET.pendingTour || null,
               formation: FORMATIONS[team.formation] ? team.formation : "4-3-3", names: Array.isArray(team.names) ? team.names.slice(0, 11).map(String) : [] };
             startMatch();
             G.friendId = from;
             conn.send({ t: "setup", dur: G.duration / 60, hostName: NETP.name, opp: G.opp,
-              players: G.players.map((p) => ({ team: p.team, gk: p.gk, name: p.data.name, short: p.data.short, rating: p.rating, role: p.role, hx: p.hx, hy: p.hy, num: p.num })) });
+              players: G.roster.map((p) => ({ team: p.team, gk: p.gk, name: p.data.name, short: p.data.short, rating: p.rating, role: p.role, hx: p.hx, hy: p.hy, num: p.num })) });
             renderFriends();
             break;
           }
@@ -5128,11 +5706,13 @@
         }
       }
 
-      function netInvite(id) {
+      function netInvite(id, tour) {
         const c = NET.conns.get(id);
         if (!c || !c.open) { toast("Ο φίλος σου δεν είναι online αυτή τη στιγμή."); return; }
         NET.pendingInvite = id;
-        c.send({ t: "invite", name: NETP.name, dur: MX.dur });
+        NET.pendingTour = tour || null;
+        c.send({ t: "invite", name: NETP.name, dur: MX.dur, tour: tour || null });
+        if (tour) toast(`Έστειλα πρόσκληση για τον αγώνα του τουρνουά. Περιμένω απάντηση…`);
         renderFriends();
       }
       function netCancelInvite() {
@@ -5159,10 +5739,11 @@
       function netHostTick(now) {
         if (now - G.netLast < 50) return;
         G.netLast = now;
-        const idx = (p) => (p ? G.players.indexOf(p) : -1);
+        const idx = (p) => (p ? G.roster.indexOf(p) : -1);
         const b = G.ball;
         netSend({ t: "s",
-          p: G.players.map((p) => [r2(p.x), r2(p.y), r2(p.fx), r2(p.fy), r2(p.vx), r2(p.vy), p.stun > 0 ? 1 : 0]),
+          p: G.roster.map((p) => [r2(p.x), r2(p.y), r2(p.fx), r2(p.fy), r2(p.vx), r2(p.vy), p.stun > 0 ? 1 : 0, p.off ? 1 : 0]),
+          rc: (G.stats.cards || { r: [0, 0] }).r, cb: G.cardBannerT > 0 ? G.cardBanner : "", cbt: r2(G.cardBannerT || 0),
           b: [r2(b.x), r2(b.y), r2(b.vx), r2(b.vy), b.high ? 1 : 0, idx(b.owner)],
           sc: G.score, cl: r2(G.clock), ea: G.endAt, bn: G.banner, bt: r2(G.bannerT), c: [idx(G.ctrl), idx(G.ctrl1)],
           ch: [G.charging ? r2(G.charge) : -1, G.charging1 ? r2(G.charge1) : -1], ev: G.netEv.splice(0) });
@@ -5184,7 +5765,11 @@
           if (act === "pass") pass(p, G.netIn.x, G.netIn.y, false); else cornerCross(p, G.netIn.y);
           return;
         }
-        if (act === "shoot") { if (has) { G.charging1 = true; G.charge1 = 0; } else tryTackle(p); }
+        if (act === "shoot") {
+          if (has) { G.charging1 = true; G.charge1 = 0; }
+          else if (!b.owner && b.high) { if (dist(p, b) < 2.2) header(p); else G.headerReq1 = 0.6; }
+          else tryTackle(p);
+        }
         else if (act === "pass") { if (has) pass(p, G.netIn.x, G.netIn.y, false); else switchPlayer(1); }
         else if (act === "through") { if (has) pass(p, G.netIn.x, G.netIn.y, true); }
       }
@@ -5214,7 +5799,9 @@
         const [a, c] = G.score;
         netRecord(a, c);
         const title = a > c ? "Νίκη! 🏆" : a === c ? "Ισοπαλία" : "Ήττα";
-        showOverlay(title, netResultBody(a, c, G.scorers[0], G.scorers[1], G.opp.name), [["Πίσω", exitMatch, true]]);
+        const body = netResultBody(a, c, G.scorers[0], G.scorers[1], G.opp.name);
+        if (G.tour) { const msg = tourReport(G); if (msg) body.append(make("div", "mt-scorers", msg)); }
+        showOverlay(title, body, [["Πίσω", exitMatch, true]]);
         NET.match = null;
       }
 
@@ -5274,7 +5861,7 @@
         s.p.forEach((a, i) => {
           const p = G.players[i];
           p.tx = Number(a[0]) || 0; p.ty = Number(a[1]) || 0; p.fx = Number(a[2]) || 0; p.fy = Number(a[3]) || 0;
-          p.vx = Number(a[4]) || 0; p.vy = Number(a[5]) || 0; p.stun = a[6] ? 0.2 : 0;
+          p.vx = Number(a[4]) || 0; p.vy = Number(a[5]) || 0; p.stun = a[6] ? 0.2 : 0; p.off = !!a[7];
           if (Math.hypot(p.tx - p.x, p.ty - p.y) > 6) { p.x = p.tx; p.y = p.ty; }
         });
         const b = G.ball;
@@ -5289,6 +5876,8 @@
         G.score = sc;
         G.clock = Number(s.cl) || 0; G.endAt = Number(s.ea) || G.endAt;
         G.banner = String(s.bn || "").slice(0, 30); G.bannerT = Number(s.bt) || 0;
+        G.cardBanner = String(s.cb || "").slice(0, 60); G.cardBannerT = Number(s.cbt) || 0;
+        G.stats.cards = { y: [0, 0], r: Array.isArray(s.rc) ? s.rc.map((v) => Number(v) || 0) : [0, 0] };
         if (G.banner === "ΓΚΟΛ!") G.banner = "Γκολ...";
         else if (/^Γκολ:/.test(G.banner)) G.banner = "ΓΚΟΛ!";
         const ci = Array.isArray(s.c) ? Number(s.c[1]) : -1;
@@ -5322,6 +5911,7 @@
         b.x += (b.tx - b.x) * k; b.y += (b.ty - b.y) * k;
         b.rot = (b.rot || 0) + Math.hypot(b.vx, b.vy) * dt * 1.4;
         if (G.bannerT > 0) G.bannerT -= dt;
+        if (G.cardBannerT > 0) G.cardBannerT -= dt;
         if (G.flash > 0) G.flash -= dt;
         if (G.fx.length) {
           G.fx.forEach((f) => { f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= 0.97; f.vy = f.vy * 0.97 + 5 * dt; f.life -= dt; f.rot += f.spin * dt; });
@@ -5569,8 +6159,17 @@
           if (!m || typeof m !== "object") return;
           if (m.t === "join") {
             R.hostConns.set(c, { id: c.peer, name: cleanName(m.name) || "Παίκτης" });
-            try { c.send({ t: "history", msgs: R.hostMsgs }); } catch (_) { /* */ }
+            try { c.send({ t: "history", msgs: R.hostMsgs }); if (R.hostTour) c.send({ t: "tour", tour: R.hostTour }); } catch (_) { /* */ }
             members();
+          } else if (m.t === "tour") {
+            // τουρνουά φίλων: ο οικοδεσπότης το κρατάει και το μοιράζει σε όλους (και σε όσους μπαίνουν μετά)
+            if (!R.hostConns.get(c)) return;
+            const t = cleanTour(m.tour);
+            if (!t) return;
+            if (R.hostTour && t.tid === R.hostTour.tid && t.v <= R.hostTour.v) return;
+            if (R.hostTour && t.tid !== R.hostTour.tid && t.created < R.hostTour.created) return;
+            R.hostTour = t;
+            broadcast({ t: "tour", tour: t });
           } else if (m.t === "msg") {
             const mem = R.hostConns.get(c);
             const text = String(m.text || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 300);
@@ -5609,8 +6208,200 @@
           R.msgs.push(x);
           if (R.msgs.length > 200) R.msgs.shift();
           noteUnread(R, x.id);
+        } else if (m.t === "tour") {
+          tourApply(R, m.tour);
         }
         renderRoom();
+      }
+
+      /* ======== 🏆 Τουρνουά φίλων (μέσα σε μια παρέα) ======== */
+      const validId = (id) => /^footone-[a-z0-9]{8}$/.test(String(id || ""));
+      function cleanTour(t) {
+        if (!t || typeof t !== "object" || !Array.isArray(t.players) || !Array.isArray(t.rounds)) return null;
+        const players = t.players.slice(0, 8).filter((p) => p && validId(p.id)).map((p) => ({ id: p.id, name: cleanName(p.name) || "Παίκτης" }));
+        if (![4, 8].includes(players.length)) return null;
+        const ids = new Set(players.map((p) => p.id));
+        const rounds = t.rounds.slice(0, 3).map((r) => (Array.isArray(r) ? r.slice(0, 4) : []).map((m) => ({
+          a: ids.has(m && m.a) ? m.a : null, b: ids.has(m && m.b) ? m.b : null,
+          w: ids.has(m && m.w) ? m.w : null,
+          g: Array.isArray(m && m.g) ? m.g.slice(0, 2).map((v) => clamp(Number(v) || 0, 0, 99)) : null,
+          note: cleanName(m && m.note).slice(0, 30)
+        })));
+        return { tid: String(t.tid || "").slice(0, 20), creator: validId(t.creator) ? t.creator : "", created: Number(t.created) || 0,
+          v: Number(t.v) || 1, players, rounds, champ: ids.has(t.champ) ? t.champ : null };
+      }
+      const tourName = (t, id) => (t.players.find((p) => p.id === id) || { name: "?" }).name;
+
+      function tourApply(R, raw) {
+        const t = cleanTour(raw);
+        if (!t) return;
+        const cur = R.tour;
+        if (cur && t.tid === cur.tid && t.v <= cur.v) return;
+        if (cur && t.tid !== cur.tid && t.created < cur.created) return;
+        const isNew = !cur || cur.tid !== t.tid;
+        const champNow = t.champ && (!cur || cur.champ !== t.champ);
+        R.tour = t;
+        if (isNew) chatSys(R, `🏆 Ξεκίνησε τουρνουά με ${t.players.length} παίκτες: ${t.players.map((p) => p.name).join(", ")}`);
+        else {
+          // νέα αποτελέσματα
+          t.rounds.flat().forEach((m, i) => {
+            const old = cur.rounds.flat()[i];
+            if (m.w && (!old || !old.w)) chatSys(R, `⚽ ${tourName(t, m.a)} ${m.g ? m.g.join("-") : ""} ${tourName(t, m.b)}${m.note ? ` (${m.note})` : ""} → προχωράει ο/η ${tourName(t, m.w)}`);
+          });
+        }
+        if (champNow) chatSys(R, `🏆🏆 Πρωταθλητής του τουρνουά: ${tourName(t, t.champ)}!`);
+        if (R.tour.players.some((p) => p.id === NETP.id)) noteUnread(R, "");
+      }
+
+      function tourPublish(R) {
+        if (R.conn && R.conn.open) R.conn.send({ t: "tour", tour: R.tour });
+      }
+
+      function tourStart(R, ids) {
+        const players = shuffle(ids.map((id) => ({ id, name: id === NETP.id ? NETP.name : ((R.members.find((m) => m.id === id) || {}).name || "Παίκτης") })));
+        const pairs = [];
+        for (let i = 0; i < players.length; i += 2) pairs.push({ a: players[i].id, b: players[i + 1].id, w: null, g: null, note: "" });
+        R.tour = { tid: Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36), creator: NETP.id, created: Date.now(), v: 1, players, rounds: [pairs], champ: null };
+        R.tourSetup = false;
+        chatSys(R, `🏆 Ξεκίνησες τουρνουά με ${players.length} παίκτες!`);
+        tourPublish(R);
+        renderRoom();
+      }
+
+      function tourSetResult(R, ri, mi, winner, g, note) {
+        const t = JSON.parse(JSON.stringify(R.tour));
+        const m = t.rounds[ri] && t.rounds[ri][mi];
+        if (!m || m.w || (winner !== m.a && winner !== m.b)) return false;
+        m.w = winner; m.g = g; m.note = note || "";
+        const round = t.rounds[ri];
+        if (round.every((x) => x.w)) {
+          if (round.length === 1) t.champ = round[0].w;
+          else if (!t.rounds[ri + 1]) {
+            const next = [];
+            for (let i = 0; i < round.length; i += 2) next.push({ a: round[i].w, b: round[i + 1].w, w: null, g: null, note: "" });
+            t.rounds.push(next);
+          }
+        }
+        t.v++;
+        tourApply(R, t);
+        tourPublish(R);
+        renderRoom();
+        return true;
+      }
+
+      function myTourMatch(R) {
+        const t = R && R.tour;
+        if (!t || t.champ) return null;
+        const ri = t.rounds.length - 1;
+        const mi = t.rounds[ri].findIndex((m) => !m.w && (m.a === NETP.id || m.b === NETP.id));
+        return mi < 0 ? null : { ri, mi, m: t.rounds[ri][mi], opp: t.rounds[ri][mi].a === NETP.id ? t.rounds[ri][mi].b : t.rounds[ri][mi].a };
+      }
+
+      function tourPlay(R) {
+        const my = myTourMatch(R);
+        if (!my) return;
+        const oppName = tourName(R.tour, my.opp);
+        if (!friendOf(my.opp)) { NETP.friends.push({ id: my.opp, name: oppName, rec: { w: 0, d: 0, l: 0 } }); saveNet(); netCheckFriends(); }
+        const ctx = { room: R.id, tid: R.tour.tid, ri: my.ri, mi: my.mi };
+        let tries = 0;
+        const go = () => {
+          if (NET.online.has(my.opp)) { netInvite(my.opp, ctx); return; }
+          if (++tries > 20) { toast(`Ο/Η ${oppName} δεν είναι online τώρα. Δοκίμασε όταν μπει στην παρέα.`); return; }
+          if (tries === 1) { netCheckFriends(); toast(`Συνδέομαι με ${oppName}…`); }
+          setTimeout(go, 700);
+        };
+        go();
+      }
+
+      // Ο host του αγώνα στέλνει το αποτέλεσμα στο τουρνουά
+      function tourReport(G_) {
+        const ctx = G_.tour;
+        const R = ROOMS.get(ctx.room);
+        if (!R || !R.tour || R.tour.tid !== ctx.tid) return "";
+        const m = R.tour.rounds[ctx.ri] && R.tour.rounds[ctx.ri][ctx.mi];
+        if (!m) return "";
+        const me = NETP.id, friend = G_.friendId;
+        const [a, b] = G_.score;
+        let winner, note = G_.et ? "παρ." : "";
+        if (a !== b) winner = a > b ? me : friend;
+        else {
+          const [s0, s1] = G_.stats.onTarget;
+          if (s0 !== s1) { winner = s0 > s1 ? me : friend; note = "στα σουτ"; }
+          else { winner = Math.random() < 0.5 ? me : friend; note = "κλήρωση"; }
+        }
+        const g = m.a === me ? [a, b] : [b, a];
+        tourSetResult(R, ctx.ri, ctx.mi, winner, g, note);
+        return winner === me ? `Προχωράς στο τουρνουά${note ? ` (${note})` : ""}! 🏆` : `Αποκλείστηκες από το τουρνουά${note ? ` (${note})` : ""}.`;
+      }
+
+      function renderTour(R) {
+        const box = $("room-tour");
+        const show = R && R.kind === "room" && (R.tourSetup || R.tour);
+        box.classList.toggle("hidden", !show);
+        if (!show) return;
+        if (R.tourSetup) {
+          const pick = make("div", "tour-pick");
+          const sel = R.tourSel || (R.tourSel = new Set([NETP.id]));
+          R.members.forEach((mem) => {
+            const lab = make("label", "");
+            const cb = document.createElement("input");
+            cb.type = "checkbox"; cb.checked = sel.has(mem.id); cb.dataset.id = mem.id;
+            cb.addEventListener("change", () => { if (cb.checked) sel.add(mem.id); else sel.delete(mem.id); renderRoom(); });
+            lab.append(cb, mem.id === NETP.id ? `${mem.name} (εσύ)` : mem.name);
+            pick.append(lab);
+          });
+          const n = [...sel].filter((id) => R.members.some((m) => m.id === id)).length;
+          const start = make("button", "btn btn-gold", `Ξεκίνα τουρνουά (${n} παίκτες)`);
+          start.type = "button"; start.id = "tour-start";
+          start.disabled = ![4, 8].includes(n);
+          start.addEventListener("click", () => tourStart(R, [...sel].filter((id) => R.members.some((m) => m.id === id))));
+          const cancel = make("button", "btn", "Άκυρο");
+          cancel.type = "button";
+          cancel.addEventListener("click", () => { R.tourSetup = false; renderRoom(); });
+          const row = make("div", "fr-row"); row.append(start, cancel);
+          box.replaceChildren(make("h4", "", "🏆 Νέο τουρνουά φίλων"),
+            make("div", "fr-status", "Διάλεξε 4 ή 8 παίκτες από την παρέα. Γίνεται κλήρωση και ο καθένας παίζει τον αγώνα του online. Σε ισοπαλία: παράταση."),
+            pick, row);
+          return;
+        }
+        const t = R.tour;
+        const names = ["Προημιτελικά", "Ημιτελικά", "Τελικός"].slice(3 - Math.log2(t.players.length));
+        const rounds = make("div", "tour-rounds");
+        t.rounds.forEach((round, ri) => {
+          const col = make("div", "tour-round");
+          col.append(make("h5", "", names[ri] || `Γύρος ${ri + 1}`));
+          round.forEach((m, mi) => {
+            const mine = m.a === NETP.id || m.b === NETP.id;
+            const box2 = make("div", "tour-match" + (mine ? " mine" : ""));
+            [[m.a, 0], [m.b, 1]].forEach(([id, s]) => {
+              const r = make("div", "tour-row" + (m.w ? (m.w === id ? " win" : " lose") : ""));
+              r.append(make("span", "", tourName(t, id) + (id === NETP.id ? " (εσύ)" : "")), make("b", "", m.g ? String(m.g[s]) : ""));
+              box2.append(r);
+            });
+            if (m.note) box2.append(make("div", "tour-note", m.note));
+            if (!m.w && mine) {
+              const play = make("button", "btn btn-gold tour-play", "⚽ Παίξε τον αγώνα σου");
+              play.type = "button";
+              play.addEventListener("click", () => tourPlay(R));
+              box2.append(play);
+            }
+            if (!m.w && t.creator === NETP.id) { // ο διοργανωτής μπορεί να περάσει κάποιον (αν ο άλλος λείπει)
+              const row = make("div", "fr-row");
+              [m.a, m.b].forEach((id) => {
+                const b = make("button", "btn tour-wo", `✓ ${tourName(t, id)}`);
+                b.type = "button"; b.title = "Πέρασε αυτόν χωρίς αγώνα (αν ο άλλος λείπει)";
+                b.addEventListener("click", () => { if (confirm(`Να περάσει ο/η ${tourName(t, id)} χωρίς αγώνα;`)) tourSetResult(R, ri, mi, id, null, "χωρίς αγώνα"); });
+                row.append(b);
+              });
+              box2.append(row);
+            }
+            col.append(box2);
+          });
+          rounds.append(col);
+        });
+        const parts = [make("h4", "", `🏆 Τουρνουά φίλων (${t.players.length} παίκτες)`), rounds];
+        if (t.champ) parts.push(make("div", "tour-champ", `🏆 Πρωταθλητής: ${tourName(t, t.champ)}${t.champ === NETP.id ? " — ΕΣΥ! 🎉" : ""}`));
+        box.replaceChildren(...parts);
       }
 
       // --- ιδιωτική συνομιλία με φίλο ---
@@ -5720,6 +6511,8 @@
           $("room-leave").textContent = "Κλείσε τη συνομιλία";
         }
         $("room-members").classList.toggle("hidden", cur.kind !== "room");
+        $("room-tour-btn").classList.toggle("hidden", cur.kind !== "room");
+        renderTour(cur.kind === "room" ? cur : null);
         $("room-members").replaceChildren(...(cur.kind === "room" ? cur.members : []).map((mem) => {
           const me = mem.id === NETP.id;
           const chip = make("div", "room-member" + (me ? " me" : ""));
@@ -5770,6 +6563,13 @@
       $("room-name").addEventListener("keydown", (e) => { if (e.key === "Enter") roomJoin($("room-name").value); });
       $("room-form").addEventListener("submit", (e) => { e.preventDefault(); chatSend(); });
       $("room-leave").addEventListener("click", () => chatClose(activeChat));
+      $("room-tour-btn").addEventListener("click", () => {
+        const R = activeConv();
+        if (!R || R.kind !== "room") return;
+        if (R.tour && !R.tour.champ && !R.tourSetup && !confirm("Υπάρχει τουρνουά σε εξέλιξη. Να ξεκινήσει νέο;")) return;
+        R.tourSetup = !R.tourSetup; R.tourSel = new Set([NETP.id]);
+        renderRoom();
+      });
 
       // Αν έχεις ήδη μπει online παλιότερα, συνδέεσαι αυτόματα για να λαμβάνεις προσκλήσεις και μηνύματα
       if (NETP.name && (NETP.friends.length || NETP.rooms.length) && !location.hash.includes("selftest")) {
@@ -5778,11 +6578,13 @@
 
       // Δοκιμαστικό «κλειδί» μόνο όταν η διεύθυνση έχει #selftest (για αυτόματα τεστ)
       if (location.hash.includes("selftest")) {
-        window.__footTest = { get G() { return G; }, get CUP() { return CUP; }, startMatch: () => { cupMatch = null; startMatch(); }, setDiff: (d) => { MX.diff = d; }, setDur: (m) => { MX.dur = m; },
+        window.__footTest = { get G() { return G; }, get CUP() { return CUP; }, startMatch: () => { cupMatch = null; wcMatch = null; startMatch(); }, setDiff: (d) => { MX.diff = d; }, setDur: (m) => { MX.dur = m; },
           autoplay: () => { G.autoplay = true; G.ctrl = null; },
           simulate: (sec) => { for (let t = 0; t < sec && G && !G.over && !G.paused; t += 1 / 60) update(1 / 60); },
           endNow: () => { if (G && !G.over) { G.paused = false; G.clock = G.endAt; endMatch(); } }, actionDown, actionUp, KEY,
           draw: () => { resizeStage(); draw(); }, startPenalties, foul, shoot, giveBall, W, H,
+          wc: { get WC() { return WC; }, newWC, wcNext, nationTeam, NATIONS: WC_NATIONS, get titles() { return WC_TITLES; } },
+          tour: { start: tourStart, setResult: tourSetResult, myMatch: myTourMatch, apply: tourApply },
           room: { ROOMS, DMS, get active() { return activeConv(); }, join: roomJoin, hostWire: roomHostWire, onData: roomOnData,
             leave: (R) => { roomLeave(R); renderRoom(); }, openDM, close: chatClose },
           net: { NET, get NETP() { return NETP; }, wire: netWire, hostTick: netHostTick, guestFrame: (dt) => netGuestFrame(dt), codeOf, idFromCode, renderFriends } };
