@@ -3035,7 +3035,10 @@
 
       const findClub = (name) => ALL_TEAMS.find((t) => t.name === name) || LEAGUES.GR.teams[0];
 
+      // Βαθμολογίες ομάδων που όρισε ο χρήστης (αντί για τον αυτόματο υπολογισμό)
+      const TEAM_OVR = { "ΠΑΟΚ": 90 };
       function oppRating(team) {
+        if (TEAM_OVR[team.name]) return TEAM_OVR[team.name];
         const base = LEAGUE_BASE[team.key] || 75;
         const top = clubPlayers(team).slice(0, 11).map((p) => p.rating);
         if (top.length < 4) return base - 2;
